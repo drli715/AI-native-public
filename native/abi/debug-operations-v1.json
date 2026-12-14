@@ -1,0 +1,165 @@
+[
+  {
+    "id": 128,
+    "name": "na_host_event",
+    "stage": 7
+  },
+  {
+    "id": 100,
+    "name": "na_agent_observe",
+    "stage": 2
+  },
+  {
+    "id": 110,
+    "name": "na_dispatch_begin",
+    "stage": 4
+  },
+  {
+    "id": 111,
+    "name": "na_dispatch_end",
+    "stage": 4
+  },
+  {
+    "id": 112,
+    "name": "na_perception_publish",
+    "stage": 2
+  },
+  {
+    "id": 113,
+    "name": "na_perception_acquire",
+    "stage": 2
+  },
+  {
+    "id": 114,
+    "name": "na_perception_complete",
+    "stage": 2
+  },
+  {
+    "id": 101,
+    "name": "na_policy_load",
+    "stage": 6
+  },
+  {
+    "id": 102,
+    "name": "na_policy_tick",
+    "stage": 6
+  },
+  {
+    "id": 103,
+    "name": "na_policy_resolve",
+    "stage": 6
+  },
+  {
+    "id": 104,
+    "name": "na_policy_interrupt",
+    "stage": 6
+  },
+  {
+    "id": 105,
+    "name": "na_policy_restart",
+    "stage": 6
+  },
+  {
+    "id": 106,
+    "name": "na_action_submit",
+    "stage": 4
+  },
+  {
+    "id": 107,
+    "name": "na_action_prepare",
+    "stage": 4
+  },
+  {
+    "id": 108,
+    "name": "na_action_complete",
+    "stage": 4
+  },
+  {
+    "id": 109,
+    "name": "na_action_cancel",
+    "stage": 4
+  },
+  {
+    "id": 115,
+    "name": "na_schedule_submit",
+    "stage": 7
+  },
+  {
+    "id": 116,
+    "name": "na_schedule_claim",
+    "stage": 7
+  },
+  {
+    "id": 117,
+    "name": "na_schedule_complete",
+    "stage": 7
+  },
+  {
+    "id": 118,
+    "name": "na_schedule_cancel",
+    "stage": 7
+  },
+  {
+    "id": 119,
+    "name": "na_schedule_take",
+    "stage": 7
+  },
+  {
+    "id": 120,
+    "name": "na_memory_put",
+    "stage": 5
+  },
+  {
+    "id": 121,
+    "name": "na_memory_flush",
+    "stage": 5
+  },
+  {
+    "id": 122,
+    "name": "na_memory_checkpoint",
+    "stage": 5
+  },
+  {
+    "id": 123,
+    "name": "na_recovery_commit",
+    "stage": 5
+  },
+  {
+    "id": 126,
+    "name": "na_recovery_charge_budget",
+    "stage": 5
+  },
+  {
+    "id": 124,
+    "name": "na_recovery_prepare",
+    "stage": 5
+  },
+  {
+    "id": 125,
+    "name": "na_recovery_complete",
+    "stage": 5
+  },
+  {
+    "id": 127,
+    "name": "na_recovery_checkpoint",
+    "stage": 5
+  },
+  {
+    "id": 129,
+    "name": "na_action_batch_auxiliary",
+    "stage": 4
+  },
+  {
+    "id": 130,
+    "name": "na_schedule_batch_submit",
+    "stage": 7
+  },
+  {
+    "id": 900,
+    "name": "na_trace_model_sample",
+    "stage": [
+      1,
+      3
+    ]
+  }
+]

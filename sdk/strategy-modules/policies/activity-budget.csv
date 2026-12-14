@@ -1,0 +1,6 @@
+achieved,options_exhausted,time_limit,idle_limit,decision
+1,*,*,*,complete
+*,1,*,*,exhausted
+*,*,1,*,timed_out
+*,*,*,1,stalled
+*,*,*,*,keep_working

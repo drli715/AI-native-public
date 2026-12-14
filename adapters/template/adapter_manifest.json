@@ -1,0 +1,10 @@
+{
+  "schema_version":"1.0.0",
+  "adapter_id":"replace_with_adapter_id",
+  "host":{"build":"replace-with-actual-build","host_id":0,"instance_id":0,"world_generation":0,"protocol":"replace_protocol","transport":"message","features":[],"granted_permissions":["player","team","qa","environment_admin"]},
+  "coordinates":{"frame":"non_spatial_or_explicit_aligned_frame","meters_per_host_unit":1},
+  "observe":{"command":"","thread":"host_main","max_age_ns":1000000000,"fields":[]},
+  "directions":["qa","gamer","teammate","npc"],
+  "mappings":[],
+  "requirements":[{"capability":"qa.required","directions":["qa"]},{"capability":"gamer.required","directions":["gamer"]},{"capability":"teammate.required","directions":["teammate"]},{"capability":"npc.required","directions":["npc"]}]
+}

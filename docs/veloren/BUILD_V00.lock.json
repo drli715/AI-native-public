@@ -1,0 +1,42 @@
+{
+  "schema": "native-agent-veloren-v00-build-lock-v1",
+  "revision": 1,
+  "recorded_on": "2026-11-10",
+  "source_reference": "UPSTREAM.lock.json",
+  "source_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "cargo_lock_sha256": "c7d0e70da5fd64d068a0ecbc85558825228c0d1cb44f79dec1f6acde9fa8e388",
+  "upstream_patches": [],
+  "rust": {
+    "toolchain": "nightly-2026-06-13-x86_64-pc-windows-msvc",
+    "rustc_commit": "65407954098ca3c19f0d46092cb374b5d3e9dc3c",
+    "cargo_commit": "fe63976b245b8a649c3f2949bf89fdc307bfbae4",
+    "target": "x86_64-pc-windows-msvc"
+  },
+  "cargo_build": {
+    "locked": true,
+    "profile": "dev",
+    "jobs": 4,
+    "packages": ["veloren-voxygen", "veloren-server-cli"],
+    "binaries": ["veloren-voxygen", "veloren-server-cli"],
+    "default_features": true
+  },
+  "native_build_tools": {
+    "msvc_toolset": "14.51.36231",
+    "windows_sdk": "10.0.26100.0",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "shaderc_cmake_python": "3.14.3"
+  },
+  "agent_core": {
+    "version": "0.17.0",
+    "abi": "1.15",
+    "operations": 133,
+    "compiler": "MinGW UCRT64 GCC 15.2.0",
+    "generator": "MinGW Makefiles",
+    "configuration": "Release",
+    "build_tests": true,
+    "diagnostics": false,
+    "other_modules": "defaults at the pinned AI-native source commit; no external model requests"
+  },
+  "runtime_acceptance": "Separate V00 gate; successful compilation does not imply character control, normal save/exit, Agent integration or performance acceptance"
+}

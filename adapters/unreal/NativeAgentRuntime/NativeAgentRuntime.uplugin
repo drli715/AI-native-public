@@ -1,0 +1,11 @@
+{
+  "FileVersion": 3,
+  "Version": 180,
+  "VersionName": "0.18.0",
+  "FriendlyName": "Native Agent Runtime",
+  "Description": "Game-thread Actor bridge to the shared Native Agent C ABI1.15 core.",
+  "Category": "AI",
+  "CanContainContent": false,
+  "SupportedTargetPlatforms": ["Win64"],
+  "Modules": [{"Name":"NativeAgentRuntime","Type":"Runtime","LoadingPhase":"PreDefault"}]
+}

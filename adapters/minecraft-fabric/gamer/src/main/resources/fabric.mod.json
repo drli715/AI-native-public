@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "mc_ai_gamer",
+  "version": "${version}",
+  "name": "MC AI Gamer",
+  "description": "Start, supervise and verify a single-player survival challenge.",
+  "environment": "client",
+  "mixins": ["mc-ai-gamer.mixins.json"],
+  "entrypoints": {"client": ["org.ainative.gamer.SurvivalChallenge"]},
+  "depends": {"minecraft":"1.20.1","java":">=17","fabricloader":">=0.15.11","fabric-api":"*","altoclef":"=1.20.1-0.19","native_observation":"=0.2.0"}
+}

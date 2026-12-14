@@ -1,0 +1,35 @@
+# Native Agent 0.17.0 development core
+
+Engine-independent C++17 core, C ABI1.15 and 133 same-contract machine operations, shared by C/C++/C#/Python. N17 adds opt-in bounded numeric traces, stage metrics, current Agent goal/action/wait/budget/failure queries, model-task sampling, offline integrity-checked export and observational replay/viewer. See [debug API](../docs/NATIVE_AGENT_DEBUG_V1.md). `NA_ENABLE_OBSERVABILITY=OFF` removes collection; its C symbols return unsupported. Collection starts only with `na_debug_open`, retains no payload text or credentials, and performs no file or network I/O. Python offline tools are optional; the shipped core and host run without Python. N16 recovery, N15 cooperation, N14 learning and N13 planning remain available. The full release remains N27.
+
+The optional `NA_ENABLE_COOPERATION=OFF` removes the implementation while retaining explicit unsupported C symbols. With cooperation, policies and persistence enabled, `native_agent_cooperation_demo.exe 1 cooperative` runs two actors against a stateful native delivery host; `1 independent` uses the same 16-action budget without collaboration. Seeds 1–32 are supported. Each run prints per-action confirmations and a summary, and cooperative runs create a local memory directory. This controlled conflict scenario is not a general game-quality or realtime qualification.
+
+N08/N09 performance qualifications remain tied to their original DLLs. Old locks, failed runs and packages are retained. N12 scope was explicitly changed by the user to remote dual APIs; there is no local-weight/GPU, new realtime, UE/Unity, VR or N27 qualification. Cross-process restoration remains N16. Configure NA_ENABLE_MODELS=OFF for a local-only core without WinHTTP. NA_ENABLE_POLICIES=OFF removes the interpreter; NA_ENABLE_VISION=OFF retains semantic/event ingress. Both native policy and model demos run without Python; credentials must be supplied locally and are never packaged.
+
+Example PowerShell build (CMake must be installed; GCC and mingw32-make on PATH):
+
+```powershell
+New-Item -ItemType Directory -Force build/native-tmp | Out-Null
+$env:TEMP = $env:TMP = (Resolve-Path build/native-tmp).Path
+cmake -S native -B build/native -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DNA_ENABLE_DIAGNOSTICS=OFF
+cmake --build build/native --parallel 4
+ctest --test-dir build/native --output-on-failure
+cmake --install build/native --prefix install/native
+./install/native/bin/native_agent_host.exe --self-test
+```
+
+The acceptance tool `tools/native/verify_build.py --task N06 --evidence runs/native-plugin/N06/recheck-001` runs independent clean configurations, records commands and logs, installs and relocates the package, builds an external consumer and audits DLL dependencies. Choose a new evidence directory per run. `tools/native/verify_bindings.py --evidence runs/native-plugin/N06/recheck-001` tests Python, C# and an MSVC consumer against that exact DLL. Python is only a development/evidence tool; the library and host run without it.
+
+The internal `runtime.hpp` C++ interface requires a matching compiler. Cross-language/compiler consumers use the C headers; `bindings/cpp/` contains local wrappers over those C calls. GCC and MSVC interaction uses the C boundary; MinGW import libraries are not advertised as MSVC linker inputs. Ownership, thread and unload rules are in `bindings/README.md`. Current layouts and symbols are locked in `native/abi/c-abi-v1.14.json`; all previous locks are unchanged. Scheduling protocol and native worker ownership are documented in `docs/NATIVE_AGENT_SCHEDULER_V1.md`.
+
+The host also supports `--list-operations`, `--call na_get_version` and a persistent `--stdio --role player` connection. Every current C ABI operation is callable; batch, authorization and out-of-band resource events use native-command-v1. See `docs/NATIVE_AGENT_COMMAND_V1.md`. Run `tools/native/verify_commands.py --evidence <new-build-evidence-directory>` after the build/bindings checks. The Python `command_client.py` is installed beside the ctypes bindings; direct C ABI calls remain available for high frequency use.
+
+Adapter usage is documented in `adapters/README.md` (installed at `share/NativeAgent/adapters/README.md`). The native host can preflight a NAM1 file with `--adapter-preflight <file> <direction-mask>`. `verify_adapters.py` tests real state changes in a separate native protocol fixture, response loss/query reconciliation and additional mapping without modifying the frozen core; `verify_adapter_faults.py` covers supplementary ABI boundaries. The fixture is a stateful test host, not a validated UE/Unity/open-command game. The C++ MessageTransport is noncopyable, commits decoded bytes only after full validation, and stops writing after a stream failure; concrete stream deadlines and host-thread dispatch remain integration responsibilities.
+
+Lifecycle usage is documented in `docs/NATIVE_AGENT_LIFECYCLE_V1.md`. `verify_lifecycle.py` exercises all 13 new operations, Python owner-thread checks and two independent native protocol processes through the real machine endpoint. The native lifecycle CTest separately exercises two different owner threads, reentrant host events, bounded tables, source ordering and entity ID reuse. A lease does not imply a running game action has stopped; unknown results remain explicit and N09 provides logical cancellation/reconciliation and live-session recovery; cross-process restoration remains N16.
+
+`NA_ENABLE_DIAGNOSTICS=ON` adds a separate bounded numeric event history module. OFF does not link it. Unsupported future modules are not advertised as implemented options. No automatic model download or network startup is present. N25 performance and N27 release requirements remain unverified.
+
+The optional storage module is linked into the core when `NA_ENABLE_PERSISTENCE=ON` (default). Eight memory APIs resolve namespaces from lifecycle identity and permission classes, support CAS and three durability tiers, and keep disk I/O outside the registry lock. OFF retains the symbols with explicit unsupported status and no storage link. C/C++/C#/Python and the persistent machine endpoint expose the same operations. See `docs/NATIVE_AGENT_MEMORY_V1.md`. N07 passed only for the tested 0.7.1 Windows x64 C-volume dedicated storage configuration; D-volume coupled persistence remains unqualified, and 0.8.x has no new coupled-storage performance qualification.
+
+Candidate 0.7.1 reserves the bounded journal allocation before active writes and after checkpoint truncation, while preserving logical EOF and storage format2. Reservation failure returns an explicit I/O error. The Windows default can reserve 64MiB disk space per endpoint. This mitigates allocation during writes; durable flushes still require an available filesystem/device. See the task evidence for actual measured limits and retained failures. The open-source 2048 integration lives entirely in `adapters/oss-2048`, using the public SDK and MIT-licensed upstream game rules.

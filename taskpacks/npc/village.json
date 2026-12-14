@@ -1,0 +1,57 @@
+{
+  "format": "npc-v1",
+  "version": "0.24.0",
+  "campaign": 24001,
+  "frames": 12000,
+  "dt": 0.016666666666666666,
+  "save_frame": 3000,
+  "interrupt_frame": 600,
+  "resume_frame": 660,
+  "memory_events": 4000,
+  "npcs": [
+    {
+      "id": 101,
+      "role": 1,
+      "private_code": 8101,
+      "home_x": 0,
+      "home_z": 0
+    },
+    {
+      "id": 102,
+      "role": 2,
+      "private_code": 8102,
+      "home_x": 3,
+      "home_z": 0
+    },
+    {
+      "id": 103,
+      "role": 3,
+      "private_code": 8103,
+      "home_x": 6,
+      "home_z": 0
+    },
+    {
+      "id": 104,
+      "role": 4,
+      "private_code": 8104,
+      "home_x": 9,
+      "home_z": 0
+    }
+  ],
+  "roles": [
+    "guard",
+    "merchant",
+    "medic",
+    "visitor"
+  ],
+  "dialogue": {
+    "providers": [
+      "MiMo",
+      "Qwen"
+    ],
+    "requests_per_provider": 2,
+    "max_cost_micro_cny_per_provider": 250000,
+    "input": "public synthetic role number and two predefined line IDs only; no private or relationship memory",
+    "timeout_ms": 30000
+  }
+}

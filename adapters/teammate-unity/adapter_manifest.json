@@ -1,0 +1,13 @@
+{
+  "format":"teammate-adapter-v1","version":"0.23.0","game":"CoopRescue","engine":"Unity2022.3.62f1c1","qualified_backend":"Windows x64 Mono",
+  "core":{"version":"0.17.0","abi":"1.15","operations":133},
+  "direction":"teammate","transport":"embedded C ABI","owner_thread":"Unity main thread","permissions":["PLAYER","TEAM"],
+  "identity":"per-world GUID-derived nonzero64bit ID; separate leader entity generation on reconnect",
+  "features":["observe","results","query","cancel","idempotent","lifecycle"],
+  "observations":{"player":["self position","visible resource position/availability","visible exit"],"team":["leader position","presence","explicit intent"]},
+  "commands":[{"capability":"actor.move","arguments":{"destination":"vector3 meters"},"feedback":"running then game-confirmed success/cancel"},{"capability":"actor.assist","arguments":{},"preconditions":"resource visible,within0.5m,valid resource lease","feedback":"game-owned pickup success/failure"},{"capability":"actor.support","arguments":{},"preconditions":"leader online,within1.2m","feedback":"game-owned temporary guard success/failure"}],
+  "authority":"Unity transforms,resource lifetime,health,guard,exit,score;never reconstructed from Agent memory",
+  "lifecycle":["confirmed stop before pause","same-world fingerprint resume","new entity on peer reconnect","manual takeover waits for cancellation","unknown outcome blocks redispatch"],
+  "limits":{"contexts":4,"agents_per_context":2,"messages":32,"claim_keys":8,"ttl_seconds":60,"trace_events":65536,"sample_action_budget":720},
+  "unsupported":["QA truth","environment administration","arbitrary navigation","IL2CPP qualification","VR","long-run qualification"]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "adapter_id": "command2048.v020",
+  "host": {
+    "build": "MIT2048-90343eb-command-0.20.0",
+    "host_id": 2048,
+    "instance_id": 1,
+    "world_generation": 1,
+    "protocol": "NAP1",
+    "transport": "message",
+    "features": ["observe", "results", "query", "cancel", "idempotent", "lifecycle"],
+    "granted_permissions": ["player"]
+  },
+  "coordinates": {"frame": "non_spatial", "meters_per_host_unit": 1},
+  "observe": {
+    "command": "inspect", "thread": "host_main", "max_age_ns": 1000000000,
+    "fields": [
+      {"source":"score","target":"score","kind":"int","permissions":["player"],"required":true},
+      {"source":"legal","target":"legal","kind":"int","permissions":["player"],"required":true},
+      {"source":"moves","target":"moves","kind":"int","permissions":["player"],"required":true},
+      {"source":"episode","target":"episode","kind":"int","permissions":["player"],"required":true},
+      {"source":"maximum","target":"maximum","kind":"int","permissions":["player"],"required":true},
+      {"source":"board","target":"board","kind":"text","permissions":["player"],"required":true}
+    ]
+  },
+  "directions": ["gamer"],
+  "mappings": [{
+    "capability":"puzzle.slide", "command":"move", "query":"lookup", "cancel":"stop",
+    "permissions":["player"], "directions":["gamer"], "thread":"host_main", "idempotent":true,
+    "parameters":[{"name":"choice","argument":"direction","kind":"int","required":true,"min":0,"max":3}]
+  }],
+  "requirements": [{"capability":"puzzle.slide","directions":["gamer"]}]
+}

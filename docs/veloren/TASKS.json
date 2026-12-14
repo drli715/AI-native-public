@@ -1,0 +1,144 @@
+{
+  "schema": "native-agent-veloren-application-tasks-v1",
+  "document_version": "1.21",
+  "updated_on": "2026-11-22",
+  "requirements": "DEVELOPMENT_REQUIREMENTS.md",
+  "upstream_lock": "UPSTREAM.lock.json",
+  "baseline_standard": "1.2",
+  "baseline_release": "1.0.0",
+  "documentation_ready": true,
+  "implementation_authorized_by_this_document": false,
+  "implementation_started": true,
+  "completed": true,
+  "next_task_id": null,
+  "status_values": [
+    "not_started",
+    "in_progress",
+    "verifying",
+    "failed",
+    "blocked",
+    "passed"
+  ],
+  "profiles": {
+    "0.1-semantic": {
+      "required_tasks": [
+        "V00",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V09",
+        "V10"
+      ]
+    },
+    "0.2-visual": {
+      "required_tasks": [
+        "V00",
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V09",
+        "V10"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "V00",
+      "title": "固定基线并实际构建运行Veloren",
+      "depends_on": [],
+      "status": "passed"
+    },
+    {
+      "task_id": "V01",
+      "title": "实现Rust与C ABI适配边界",
+      "depends_on": [
+        "V00"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V02",
+      "title": "建立授权观察与真实动作闭环",
+      "depends_on": [
+        "V01"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V03",
+      "title": "验证生命周期、控制权与保存恢复",
+      "depends_on": [
+        "V02"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V04",
+      "title": "开发并验收Gamer应用",
+      "depends_on": [
+        "V03"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V05",
+      "title": "开发并验收Teammate应用",
+      "depends_on": [
+        "V03"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V06",
+      "title": "开发并验收NPC应用",
+      "depends_on": [
+        "V03"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V07",
+      "title": "实现视觉输入与语义接口对照",
+      "depends_on": [
+        "V02",
+        "V04"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V08",
+      "title": "可选示范、训练与模型优化",
+      "depends_on": [
+        "V04",
+        "V05",
+        "V06"
+      ],
+      "status": "not_started"
+    },
+    {
+      "task_id": "V09",
+      "title": "实际渲染性能与长时可靠性",
+      "depends_on": [
+        "V04",
+        "V05",
+        "V06"
+      ],
+      "status": "passed"
+    },
+    {
+      "task_id": "V10",
+      "title": "冻结并交付Veloren应用",
+      "depends_on": [
+        "V09"
+      ],
+      "status": "passed"
+    }
+  ]
+}

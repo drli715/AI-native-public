@@ -1,0 +1,20 @@
+{
+  "commit": "90343eb209e84fa9687d596f5d5eecfdf7d4df51",
+  "license": "MIT",
+  "upstream_source_sha256": "90f794c675a696aa10980dd120d1f0503ee4ed33a61fef92c7df8f443f5b18a8",
+  "rules_start_line": 97,
+  "rules_end_line": 322,
+  "rules_sha256": "aa35102055e34140406da56de58606070c52536ae23ad0a0395a6b9d1ca2d6e8",
+  "modifications": [
+    "Windows console mode and Sleep replace termios/usleep in playable executable",
+    "headless rules slice is exact upstream source; deterministic per-owner PRNG is supplied by adapter for paired runs"
+  ],
+  "files": {
+    "2048-windows.c": "4656c42ed7a91bbe896945dabab816876aa5499515f8c4d0aa93ebe8e255ec82",
+    "2048.c": "90f794c675a696aa10980dd120d1f0503ee4ed33a61fef92c7df8f443f5b18a8",
+    "LICENSE": "593783abd95546a2817d104b2656dd985a979a9e90da895729f211fc844b6402",
+    "provenance.json": "72e483a445eaa69b4268a90a1e73cae3883176e9a277992e6f476684f4c7e5a8",
+    "README.md": "bd8cc4d981eefdec443aa54cc4853aca470ca5b51dcd4c647c831dd887d70ff0",
+    "rules.inc": "cd0aa8a0aba757bfa590601ee53d1dee9e241fcf9063fea036e7e2df93ff1f02"
+  }
+}

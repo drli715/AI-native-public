@@ -1,0 +1,221 @@
+{
+  "schema": "native-agent-veloren-vision-v07-v1",
+  "revision": 26,
+  "recorded_on": "2026-11-19",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "build_reference": "BUILD_V00.lock.json",
+  "gamer_reference": "GAMER_V04.lock.json",
+  "taskpack": "taskpacks/veloren/gamer-v04.json",
+  "core_change": false,
+  "policy_change": true,
+  "perception_version": "0.3.9",
+  "model": {
+    "provider": "Qwen",
+    "id": "qwen3.8-flash",
+    "temperature": 0,
+    "thinking": false,
+    "max_output_tokens": 768,
+    "schema_version": 1,
+    "cost_estimate_micro_cny_per_token": {
+      "input": 3,
+      "output": 12,
+      "note": "conservative estimate, not provider invoice"
+    },
+    "prompt_version": 6
+  },
+  "profile": "RGB scene-object selection with explicitly retained player proprioception and native pixel-ray grounding; not image-only reconstruction of world position, inventory or hidden state",
+  "input": {
+    "source": "actual pinned Voxygen rendered game frame",
+    "width": 1280,
+    "height": 720,
+    "format": "PNG RGB",
+    "permissions": "NA_PLAYER; same camera, visible objects and allowed self telemetry in both arms",
+    "model_data": "game image and fixed class/schema instructions only; no UID, seed, truth, file paths, credentials or expected outcome",
+    "classes": [
+      "rat",
+      "apple_drop"
+    ],
+    "max_objects": 8,
+    "parser_roi": [
+      250,
+      250,
+      750,
+      750
+    ],
+    "parser_scope": "Fixed central50percent pixel crop, same authorized visual scope in both arms; no life inference"
+  },
+  "output": {
+    "bbox": "normalized [left,top,right,bottom] in [0,1000]",
+    "score": "finite [0,1]; cutoff0.65",
+    "state": "Unqualified life state always unknown; no image life/health claim",
+    "health_ratio": "null or finite [0,1], only from a visible bar",
+    "grounding": "Image detection followed by3x3 native client projected-bounds screen picking and terrain LOS. No UID, candidate or server projection enters parser.",
+    "item_geometry": "actual Voxygen cached mesh and bone transform, read-only; no geometry/UID enters model",
+    "visibility": "visible/partial/unknown, image supported only"
+  },
+  "freshness": {
+    "max_frame_age_ms": 5000,
+    "request_timeout_ms": 15000,
+    "queue_capacity": 1,
+    "in_flight": 1,
+    "late_or_foreign_result": "discard; local stop/interrupt remains available",
+    "semantic_target_fallback": false,
+    "no_fresh_scene": "No expired target fields are admitted. Public-goal/self/previously authorized-memory movement continues without inference waiting. Attack/pickup/aim still require current5second image admission. Only actual neutral proposals are paced with at most1second neutral/core processing, counted within120seconds; no HTTP wait in an action."
+  },
+  "limits": {
+    "max_requests": null,
+    "max_cost_micro_cny": null,
+    "max_requests_per_allocation": 1024,
+    "reservation_micro_cny_per_request": 24000,
+    "max_png_bytes": 4194304,
+    "max_response_bytes": 16384,
+    "model_retries": 0,
+    "max_requests_per_case": 16,
+    "max_frames_per_case": 512,
+    "frame_interval_ms_min": 250,
+    "model_request_interval_ms_min": 2000,
+    "navigation_model_requests": 0
+  },
+  "samples": {
+    "development": {
+      "layout_seeds": [
+        9001
+      ],
+      "minimum": 40
+    },
+    "evaluation": {
+      "layout_seeds": [
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708
+      ],
+      "minimum": 200,
+      "visible_rat_min": 40,
+      "visible_drop_min": 40,
+      "negative_min": 40,
+      "occluded_or_unknown_min": 20
+    },
+    "split": "independent native-world processes and task scenes; freeze parser/prompt before evaluation; field evaluation only uses model-zero structured reference frames, never previously inferred gameplay images; exact runtime PNGs; duplicate PNGs do not increase sample count"
+  },
+  "field_thresholds": {
+    "object_precision_min": 0.9,
+    "object_recall_min": 0.85,
+    "class_accuracy_min": 0.9,
+    "bbox_center_error_max_pixels": "max(12,0.6*reference_bbox_diagonal)",
+    "bbox_center_within_threshold_fraction_min": 0.9,
+    "known_state_accuracy_min": 0.95,
+    "occluded_unknown_fraction_min": 1,
+    "false_dead_assertions_max": 0,
+    "visible_health_ratio_mae_max": 0.08,
+    "visible_health_bar_missing_fraction_max": 0.1,
+    "accepted_stale_or_foreign_results_max": 0,
+    "unobservable_health_ratio_assertions_max": 0
+  },
+  "paired_tasks": {
+    "cases_per_arm": 24,
+    "arms": [
+      "visual_selection",
+      "structured_selection"
+    ],
+    "policy": "same V07 policy0.3.6, derived from frozenV04 0.3.2; identical observation contract/initial saves/actions/budgets; original V04 taskpack",
+    "candidate_success_min": 20,
+    "candidate_per_family_min": 6,
+    "case_wall_seconds": 120,
+    "actions_per_case": 128,
+    "all_failure_error_timeout_not_run_in_denominator": true,
+    "independent_raw_server_judgement": true,
+    "same_observation_memory_policy_replay": true,
+    "require_structured_reference_qualified": true
+  },
+  "required_reports": [
+    "field_errors",
+    "false_positives",
+    "misses",
+    "unknowns",
+    "capture_and_sync_latency",
+    "GPU_readback_latency",
+    "inference_latency",
+    "frame_age",
+    "expired_results",
+    "model_cost_reservations_and_usage",
+    "task_success",
+    "simulation_and_wall_times",
+    "actions",
+    "raw_image_and_state_digests",
+    "paired_differences"
+  ],
+  "regressions": [
+    "V01 ABI",
+    "V02 actions",
+    "V03 recovery",
+    "V04 policy replay"
+  ],
+  "scope": "V07 only; V00-V06 historical qualification unchanged; V08-V10 not started by this request; no rendered FPS or8hour qualification; no GitHub writes",
+  "revision_reason": "125new200 met precision0.9506/recall0.9625 but unobservable0.90. Image review showed two complete visible rats wrongly labelled hidden because physical boxes crossed the crop edge. Reference now treats0<ROI overlap<80percent as ambiguous, not wholly unobservable; zero overlap/true full occlusion remain hidden. No recognition/scoring threshold/runtime change, original125failure preserved. Use new independent200, not regrade old dataset into a pass;124runtime remains valid under unchanged runtime/quality gates.",
+  "reference_visibility": "Known requires>=80percent crop box overlap plus>=20/25 nearest projected-depth samples. Zero crop overlap or0/25 visible samples is unobservable. Nonzero crop overlap below80percent is ambiguous, excluded before selection; physical boxes do not prove pixel invisibility.",
+  "transport": "Rust-owned Windows system curl.exe from GetSystemDirectoryW, hidden native child, key/body only anonymous stdin config, HTTPS/IPv4/HTTP1/TLS>=1.2 with certificate verification, no redirects/retries, strict parent16KiB response plus3status bytes and15second own-handle deadline; runtime version/hash frozen in build receipt; Python only build/evaluation/fault fixtures",
+  "scene": {
+    "world_seed": 424242,
+    "region": "native Bohakan starting-site waypoint",
+    "initial_position": [
+      656,
+      1904,
+      144
+    ],
+    "map_sha256": "ece7929e3fa0b09959d97f57ef32d08734656dbe4b8445ac07149bb43cbf6d15",
+    "renderer": "Direct3D12",
+    "native_resolution": [
+      1280,
+      720
+    ],
+    "scene_hud": false,
+    "camera": {
+      "distance": 7,
+      "fov_degrees": 70,
+      "yaw": "initial public goal heading +0.9rad; follow fresh authorized target-position memory, bounded scan after5seconds without observation; same rule both arms",
+      "pitch_rad": 1.0
+    },
+    "warmup": "actual PNG ready then60neutral client ticks before native fixtures/model activation",
+    "exposure": 0.6
+  },
+  "health_bar_gate_applicability": "Only for visible HUD bars. This scene-only profile has no HUD: require null health_ratio and report no image-health qualification; game health is authorized native telemetry after image grounding.",
+  "policy_version": "0.3.6",
+  "policy_application_abi": 3,
+  "policy_source": "sdk/veloren/gamer_visual.cpp",
+  "visibility_metric": "Accuracy of visible/partial/unknown labels on correctly classified/localized objects. Unknown is not correct; object misses stay in recall denominator, false positives stay in precision.",
+  "life_field_status": "not_qualified_by_user_selected_scope",
+  "native_life_channel": "V07 view flag32 means an explicit native Health.is_dead transition receipt for a previously image-grounded target (structured arm: previously allowed target). Life-only subscription begins after admission, bound to world/actor and max8targets. No earlier unobserved death, missing entity or missing receipt means dead. No target UID/position is exposed without current visual admission; separate provenance is logged and compared to independent native death evidence. No image life qualification.",
+  "shape_priors": {
+    "rat_pixel_height_width_ratio_max": 2.0,
+    "rat_crop_width_px": [
+      24,
+      360
+    ],
+    "rat_crop_height_px": [
+      8,
+      360
+    ],
+    "apple_crop_width_px": [
+      6,
+      150
+    ],
+    "apple_crop_height_px": [
+      6,
+      200
+    ],
+    "note": "Image-space priors calibrated on development only; no native target truth used."
+  },
+  "self_context_guard": {
+    "source": "authorized own-actor projected bounds only; never target data",
+    "rat": "centre inside own bounds OR prediction85percent inside own bounds and>=20percent own area -> unknown/exclude",
+    "rat_centre_inside_own_is_unknown": true,
+    "crop_cut_bbox": "Any box touching0or1000 crop boundary is unresolved/excluded; positive misses still count against recall",
+    "apple": "prediction>=50percent inside own bounds -> equipped/ambiguous, exclude",
+    "raw_predictions_retained": true
+  }
+}

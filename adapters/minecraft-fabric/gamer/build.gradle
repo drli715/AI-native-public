@@ -1,0 +1,79 @@
+plugins { id 'fabric-loom' version '1.6.12' }
+
+version = '1.1.37'
+group = 'org.ainative.minecraft'
+sourceSets.main.java.srcDir '../../../sdk/strategy-modules/route-recovery/src/main/java'
+def strategies = file('../../../sdk/strategy-modules')
+sourceSets.main.java.srcDir new File(strategies, 'exploration-progress/src/main/java')
+sourceSets.main.java.srcDir new File(strategies, 'hazard-retreat/src/main/java')
+
+def policyCompiler = file('../../../tools/native/CompileBehaviorPolicies.java')
+def policies = new File(strategies, 'policies')
+def generated = layout.buildDirectory.dir('generated/sources/behaviors/java')
+def policyClass = generated.map { it.file('org/ainative/strategy/modules/GameBehaviors.java') }
+def policyJdk = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+tasks.register('generateBehaviorPolicies', Exec) {
+    inputs.file(policyCompiler)
+    inputs.files(fileTree(policies) { include '*.csv' })
+    outputs.file(policyClass)
+    executable policyJdk.get().executablePath.asFile
+    args policyCompiler, 'java', policies, policyClass.get().asFile
+}
+sourceSets.main.java.srcDir generated
+compileJava.dependsOn 'generateBehaviorPolicies'
+
+sourceSets.test.java.srcDir new File(strategies, 'tests')
+def policyVectors = new File(strategies, 'tests/policy-vectors.txt')
+tasks.register('checkGameBehaviors', JavaExec) {
+    dependsOn testClasses
+    inputs.file(policyVectors)
+    classpath = files(sourceSets.main.output.classesDirs, sourceSets.test.output.classesDirs)
+    javaLauncher = policyJdk
+    mainClass = 'org.ainative.strategy.modules.BehaviorRegression'
+    args policyVectors
+}
+check.dependsOn 'checkGameBehaviors'
+
+def engine = file(providers.gradleProperty('gamerEngineJar').getOrElse('.gradle/gamer/altoclef-1.20.1-0.19.jar'))
+def engineHash = 'bab14e05b3a67012507181795a9f48d3eef641db9dcfa6d859fc3f4aa0abe076'
+def pathApi = layout.buildDirectory.file('compile-only/baritone.jar')
+tasks.register('prepareEngine') {
+    doLast {
+        def file = engine
+        if (!file.exists()) {
+            if (gradle.startParameter.offline) throw new GradleException("Offline build requires the pinned upstream JAR at " + file)
+            file.parentFile.mkdirs()
+            def url = new URI('https://github.com/MiranCZ/altoclef/releases/download/0.19/' + file.name).toURL()
+            def partial = File.createTempFile('altoclef-', '.tmp', file.parentFile)
+            try {
+                def connection = url.openConnection()
+                connection.connectTimeout = 15000
+                connection.readTimeout = 60000
+                connection.inputStream.withCloseable { src -> partial.withOutputStream { it << src } }
+                if (java.security.MessageDigest.getInstance('SHA-256').digest(partial.bytes).encodeHex().toString() != engineHash)
+                    throw new GradleException('Downloaded engine checksum mismatch')
+                java.nio.file.Files.move(partial.toPath(), file.toPath())
+            } finally { partial.delete() }
+        }
+        if (java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() != engineHash)
+            throw new GradleException('Engine checksum mismatch')
+        new java.util.zip.ZipFile(file).withCloseable { archive ->
+            def member = archive.getEntry('META-INF/jars/baritone-unoptimized-fabric-1.20.1.jar')
+            def dest = pathApi.get().asFile
+            dest.parentFile.mkdirs()
+            archive.getInputStream(member).withCloseable { input -> dest.withOutputStream { it << input } }
+        }
+    }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.15.11'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+    // Game-neutral task API only. The launcher loads the original intermediary JAR.
+    compileOnly files(engine, pathApi)
+}
+compileJava.dependsOn prepareEngine
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }

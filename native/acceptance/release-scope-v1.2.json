@@ -1,0 +1,44 @@
+{
+  "schema": "native-agent-release-scope-v1.2",
+  "version": "1.2",
+  "effective_at": "2026-11-03T20:24:32.115734+08:00",
+  "authority": "explicit_user_instruction",
+  "instruction": "把N25和N26缺失的部分直接移除，当前开发流程不再涉及VR平台",
+  "VR": {
+    "status": "out_of_scope",
+    "required_for_N25_N26_N27": false,
+    "automatic_resume": false,
+    "supersedes_deferred_schedule_for_current_scope": true
+  },
+  "removed_requirements": [
+    "CPU temperature sensor evidence",
+    "whole-device power measurement",
+    "thermal stability measurement",
+    "all VR development and device acceptance",
+    "VR reliability matrix row",
+    "VR dependency in final release"
+  ],
+  "retained_requirements": [
+    "non-VR performance numerical thresholds",
+    "non-VR concurrency and failure matrix",
+    "native eight-hour sustained workload",
+    "zero duplicate confirmed effects and zero cross-session leakage",
+    "N27 clean-install release package and extra host four-direction startup"
+  ],
+  "unsupported_qualifications": [
+    "VR",
+    "CPU/whole-device power or thermal stability",
+    "dual-owner desktop realtime",
+    "D-volume performance",
+    "rendered FPS",
+    "GPU model inference"
+  ],
+  "historical_results": "immutable; not retroactively passed",
+  "core": "0.17.0",
+  "ABI": "1.15",
+  "operations": 133,
+  "scope_revision_reports": [
+    "runs/native-plugin/N25/cycle-002-nonvr-scope",
+    "runs/native-plugin/N26/cycle-006-nonvr-scope"
+  ]
+}

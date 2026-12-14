@@ -1,0 +1,19 @@
+{
+  "schema_version":"1.0.0",
+  "adapter_id":"native_fixture_v1",
+  "host":{"build":"stateful-native-fixture-1","host_id":1,"instance_id":2,"world_generation":3,"protocol":"NAP1","transport":"message","features":["observe","results","query"],"granted_permissions":["player","team","qa","environment_admin"]},
+  "coordinates":{"frame":"host_xyz_aligned","meters_per_host_unit":0.01},
+  "observe":{"command":"inspect","thread":"any","max_age_ns":1000000000,"fields":[
+    {"source":"counter","target":"score","kind":"int","permissions":["player"],"required":true},
+    {"source":"point","target":"position","kind":"vector3","permissions":["player"],"required":true},
+    {"source":"label","target":"note","kind":"text","permissions":["player"],"required":true},
+    {"source":"private","target":"truth","kind":"int","permissions":["qa"],"required":true}
+  ]},
+  "directions":["qa","gamer","teammate","npc"],
+  "mappings":[{"capability":"counter.change","command":"apply","query":"lookup","permissions":["player"],"directions":["qa","gamer","teammate","npc"],"thread":"any","idempotent":false,"parameters":[
+    {"name":"delta","argument":"amount","kind":"int","required":true,"min":-10,"max":10},
+    {"name":"note","argument":"label","kind":"text","required":false},
+    {"name":"position","argument":"point","kind":"vector3","required":false,"min":-10,"max":10}
+  ]}],
+  "requirements":[{"capability":"counter.change","directions":["qa","gamer","teammate","npc"]}]
+}

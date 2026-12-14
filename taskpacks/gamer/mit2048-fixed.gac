@@ -1,0 +1,25 @@
+GAC1
+tile-2	2	tile	32	64
+tile-11	11	tile	32	64
+tile-29	29	tile	32	64
+tile-43	43	tile	32	64
+tile-71	71	tile	32	64
+tile-101	101	tile	32	64
+tile-137	137	tile	32	64
+tile-181	181	tile	32	64
+score-2	2	score	256	96
+score-11	11	score	256	96
+score-29	29	score	256	96
+score-43	43	score	256	96
+score-71	71	score	256	96
+score-101	101	score	256	96
+score-137	137	score	256	96
+score-181	181	score	256	96
+survive-2	2	survive	48	48
+survive-11	11	survive	48	48
+survive-29	29	survive	48	48
+survive-43	43	survive	48	48
+survive-71	71	survive	48	48
+survive-101	101	survive	48	48
+survive-137	137	survive	48	48
+survive-181	181	survive	48	48

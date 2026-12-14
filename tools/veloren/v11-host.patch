@@ -1,0 +1,133 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -8857,6 +8857,20 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "veloren-agent-v11"
++version = "0.1.0"
++dependencies = [
++ "serde_json",
++ "specs",
++ "tokio",
++ "vek 0.17.2",
++ "veloren-client",
++ "veloren-common",
++ "veloren-native-agent",
++ "veloren-server",
++]
++
+ [[package]]
+ name = "veloren-client"
+ version = "0.18.0"
+@@ -9094,6 +9108,10 @@ dependencies = [
+  "veloren-common-state",
+ ]
+ 
++[[package]]
++name = "veloren-native-agent"
++version = "0.6.0"
++
+ [[package]]
+ name = "veloren-network"
+ version = "0.3.0"
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -20,6 +20,7 @@ members = [
+     "server",
+     "server/agent",
+     "server-cli",
++    "v11-host",
+     "voxygen",
+     "voxygen/anim",
+     "voxygen/credentialstore",
+diff --git a/server/src/events/entity_manipulation.rs b/server/src/events/entity_manipulation.rs
+--- a/server/src/events/entity_manipulation.rs
++++ b/server/src/events/entity_manipulation.rs
+@@ -594,6 +594,22 @@ impl ServerEvent for DestroyEvent {
+             if let Some(mut health) = data.healths.get_mut(ev.entity) {
+                 if !health.is_dead {
+                     health.is_dead = true;
++                    let attacker = ev.cause.by.map(|source| source.uid());
++                    let mindflayer = matches!(data.bodies.get(ev.entity),
++                        Some(comp::Body::BipedLarge(body))
++                            if body.species == comp::biped_large::Species::Mindflayer);
++                    let player_involved = data.players.contains(ev.entity)
++                        || attacker.and_then(|uid| data.id_maps.uid_entity(uid))
++                            .is_some_and(|entity| data.players.contains(entity));
++                    if let Some(uid) = data.uids.get(ev.entity).filter(|_| mindflayer || player_involved) {
++                        crate::native_agent_playthrough::record_death(crate::native_agent_playthrough::Death {
++                            uid: uid.0.get(),
++                            attacker: attacker.map(|uid| uid.0.get()),
++                            health: health.current(),
++                            mindflayer,
++                            position: data.positions.get(ev.entity).map(|pos| [pos.0.x, pos.0.y, pos.0.z]),
++                        });
++                    }
+ 
+                     if let Some(pos) = data.positions.get(ev.entity).copied() {
+                         data.entities_died_last_tick.0.push((ev.entity, pos));
+diff --git a/server/src/lib.rs b/server/src/lib.rs
+--- a/server/src/lib.rs
++++ b/server/src/lib.rs
+@@ -1919,3 +1919,5 @@ pub fn remove_admin(
+         },
+     }
+ }
++
++pub mod native_agent_playthrough;
+diff --git a/server/src/native_agent_playthrough.rs b/server/src/native_agent_playthrough.rs
+new file mode 100644
+--- /dev/null
++++ b/server/src/native_agent_playthrough.rs
+@@ -0,0 +1,22 @@
++//! Read-only native death observations for the Veloren playthrough audit.
++use std::sync::Mutex;
++
++pub struct Death {
++    pub uid: u64,
++    pub attacker: Option<u64>,
++    pub health: f32,
++    pub mindflayer: bool,
++    pub position: Option<[f32; 3]>,
++}
++
++static DEATHS: Mutex<Option<Vec<Death>>> = Mutex::new(None);
++
++pub(crate) fn record_death(death: Death) {
++    if let Some(events) = DEATHS.lock().unwrap().as_mut() {
++        events.push(death);
++    }
++}
++
++pub fn drain_deaths() -> Vec<Death> {
++    DEATHS.lock().unwrap().replace(Vec::new()).unwrap_or_default()
++}
+diff --git a/v11-host/Cargo.toml b/v11-host/Cargo.toml
+new file mode 100644
+--- /dev/null
++++ b/v11-host/Cargo.toml
+@@ -0,0 +1,20 @@
++[package]
++name = "veloren-agent-v11"
++version = "0.1.0"
++edition.workspace = true
++publish = false
++autobins = false
++
++[[bin]]
++name = "veloren-agent-v11"
++path = "../../candidate/source/adapters/veloren/game/v11_main.rs"
++
++[dependencies]
++common = { package = "veloren-common", path = "../common" }
++server = { package = "veloren-server", path = "../server" }
++veloren-client = { path = "../client", features = ["plugins"] }
++veloren-native-agent = { path = "../../candidate/source/adapters/veloren" }
++serde_json.workspace = true
++specs.workspace = true
++tokio = { workspace = true, features = ["rt-multi-thread"] }
++vek.workspace = true

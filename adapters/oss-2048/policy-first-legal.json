@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "root": 0,
+  "nodes": [
+    {
+      "kind": "selector",
+      "children": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "kind": "sequence",
+      "children": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "condition",
+      "key": "legal",
+      "comparison": "has_bits",
+      "value": 1
+    },
+    {
+      "kind": "action",
+      "key": "tiles.move",
+      "timeout_ns": 30000000000,
+      "parameters": {
+        "direction": 0
+      }
+    },
+    {
+      "kind": "sequence",
+      "children": [
+        5,
+        6
+      ]
+    },
+    {
+      "kind": "condition",
+      "key": "legal",
+      "comparison": "has_bits",
+      "value": 2
+    },
+    {
+      "kind": "action",
+      "key": "tiles.move",
+      "timeout_ns": 30000000000,
+      "parameters": {
+        "direction": 1
+      }
+    },
+    {
+      "kind": "sequence",
+      "children": [
+        8,
+        9
+      ]
+    },
+    {
+      "kind": "condition",
+      "key": "legal",
+      "comparison": "has_bits",
+      "value": 4
+    },
+    {
+      "kind": "action",
+      "key": "tiles.move",
+      "timeout_ns": 30000000000,
+      "parameters": {
+        "direction": 2
+      }
+    },
+    {
+      "kind": "sequence",
+      "children": [
+        11,
+        12
+      ]
+    },
+    {
+      "kind": "condition",
+      "key": "legal",
+      "comparison": "has_bits",
+      "value": 8
+    },
+    {
+      "kind": "action",
+      "key": "tiles.move",
+      "timeout_ns": 30000000000,
+      "parameters": {
+        "direction": 3
+      }
+    }
+  ]
+}

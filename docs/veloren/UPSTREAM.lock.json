@@ -1,0 +1,45 @@
+{
+  "schema": "native-agent-veloren-upstream-reference-v1",
+  "document_version": "1.0",
+  "recorded_on": "2026-11-10",
+  "source": {
+    "repository": "https://github.com/veloren/veloren",
+    "clone_url": "https://github.com/veloren/veloren.git",
+    "observed_branch": "master",
+    "commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+    "commit_url": "https://github.com/veloren/veloren/commit/cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+    "checkout_policy": "detached immutable commit; no automatic tracking of master",
+    "upstream_canonical_repository": "https://gitlab.com/veloren/veloren",
+    "github_role": "upstream-described GitHub mirror, used as the requested development source",
+    "vendored_in_agent_repository": false
+  },
+  "observed_build_metadata": {
+    "cargo_workspace_version": "0.18.0",
+    "rust_edition": "2024",
+    "rust_toolchain_file": "rust-toolchain",
+    "rust_toolchain": "nightly-2026-06-13",
+    "cargo_lock_file": "Cargo.lock",
+    "packages": ["veloren-server-cli", "veloren-voxygen"],
+    "cargo_features_policy": "V00 must pin the actually built package features, Rust target, compiler/linker and asset set; this reference does not claim a successful build",
+    "dependency_hosts": "Cargo.lock may reference hosts other than GitHub; do not silently rewrite or upgrade dependencies",
+    "asset_policy": "Inspect effective git attributes and actual asset objects; verify any required LFS object IDs and hashes. The committed .gitattributes includes explicit attribute resets, so extension rules alone do not establish active LFS usage."
+  },
+  "agent_baseline": {
+    "release": "1.0.0",
+    "standard_version": "1.2",
+    "core": "0.17.0",
+    "abi": "1.15",
+    "operations": 133,
+    "reference_windows_dll_sha256": "6cf6f9cc1972d9f63a928670b5ef882250a46255c04a6dbbc08423597dd8f0aa",
+    "binary_hash_scope": "existing frozen Windows delivery only; independently rebuilt binaries require their own receipts and validation"
+  },
+  "validation_scope": {
+    "github_commit_and_metadata_read": true,
+    "source_checkout_completed": false,
+    "assets_downloaded_or_verified": false,
+    "build_verified": false,
+    "game_runtime_verified": false,
+    "native_agent_integration_verified": false
+  },
+  "revision_policy": "Any upstream, feature, dependency, asset or baseline change gets a new lock revision and an impact/regression record; old locks and failures are retained."
+}

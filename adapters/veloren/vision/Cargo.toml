@@ -1,0 +1,10 @@
+[package]
+name = "veloren-vision"
+version = "0.3.9"
+edition = "2024"
+publish = false
+license = "Unlicense"
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"

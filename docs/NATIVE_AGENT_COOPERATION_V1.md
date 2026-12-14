@@ -1,0 +1,17 @@
+# Native Agent cooperation v1
+
+0.15.0 / C ABI1.13，新增9操作。C/C++/C#/Python和同源命令使用同一DLL。验收状态以N15收据为准。
+
+宿主owner线程`na_coop_open(runtime,host,config)`。角色必须具有NA_TEAM及非零session.team_id。隔离域为runtime、宿主句柄、world_generation、team_id、direction及完整权限位集合；同域不同session可协作。TEAM不授予QA或管理动作。团队黑板复用N07的na_memory_open/bind/put/get及NA_MEMORY_TEAM，以expected_version进行CAS；只有黑板继承N07持久化，消息和认领为内存状态，跨进程恢复属于N16。
+
+na_coop_send复制最多256字节；channel非零，target=0广播或同域角色。message_id按发送者递增，最近成功请求支持完全相同参数重试，重试不延长TTL。旧ID/变参返回CONFLICT，最近消息过期后重试返回DEADLINE_EXCEEDED。失败不消耗ID。每宿主max_messages最多128条未过期消息，满载BACKPRESSURE。na_coop_receive按channel、after_sequence读取下一可见消息，无破坏性消费；各接收者保存游标。无消息返回NOT_FOUND，输出sequence为当前高水位以跳过过期消息。该运行时高水位不包含其他域内容，但不提供域间流量侧信道保证。不保证可靠投递/逐条确认，应用须在TTL内轮询。
+
+na_coop_claim使用kind=TASK/RESOURCE及非零key。首次expected_version=0；后续na_coop_inspect取得版本。先提交者独占，其他角色即使给出当前版本也不能抢占。持有者可用新递增request_id及当前版本续租，产生新token。最近成功请求完全相同重试返回原token/租期；更旧请求拒绝，过期后不能靠重试复活。na_coop_update只允许持有者与当前版本RELEASE，TASK还可COMPLETE，完成任务不可普通重领。每次变更、过期或失效角色释放增加版本。墓碑计入max_claims，最大128个不同域/键记录；满载CAPACITY_EXCEEDED，应用应以有界任务批次关闭/重开端点。max_members最多128个同时有请求历史的活跃角色，超界明确拒绝。
+
+na_coop_resolve是应用冲突规则扩展点：ENV_ADMIN同域角色在owner线程提交expected_version、target及TTL，CAS原子转交或target=0复位。排序/投票/人工策略可在调用前实现，核心不在锁中调用策略或持有回调。此入口不越过域或动作授权。
+
+TTL使用单调时钟，范围(0,max_ttl_ns]，配置上限60秒。租约是协作意图，游戏在执行前仍需核对token与权威状态。过期/转交不停止已执行的游戏动作，取消及未知结果仍按N09处理，不能据此重发非幂等动作。
+
+open/close/resolve要求宿主owner线程；其他操作可跨线程。短内存操作在Entry元数据锁内运行，无I/O、网络或后台线程，不保留调用方指针。暂停允许查询/接收，拒绝变更。角色失效清除消息并释放占用；世界切换清空宿主协作状态；下一协作调用进行有界清理。runtime销毁释放内存。na_coop_get_stats返回当前域计数、宿主总预留字节及运行时消息高水位，na_runtime_get_info包括协作内存。
+
+NA_ENABLE_COOPERATION=OFF不链接实现，9符号对有效结构返回UNSUPPORTED。核心不含场景规则；原生协作示例只验证固定双角色冲突场景，不能外推其他游戏收益，不增加UE/Unity/VR、N25/N26/N27资格。复跑入口见N15报告，务必使用新证据目录。

@@ -1,0 +1,74 @@
+{
+  "schema": "native-agent-veloren-npc-v06-v1",
+  "revision": 4,
+  "recorded_on": "2026-11-12",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "build_reference": "BUILD_V00.lock.json",
+  "adapter_version": "0.6.0",
+  "policy_version": "0.2.0",
+  "application_abi": 1,
+  "taskpack": "taskpacks/veloren/npc-v06.json",
+  "core_change": false,
+  "scene": {
+    "world_seed": 424242,
+    "roles": 4,
+    "rendered": false,
+    "view_distance": 6,
+    "tick_target_hz": 30,
+    "models": 0,
+    "actor_implementation": "Four autonomous native Client-backed saved Characters, one owner per actor; no human player and no replacement of ambient RTSim NPCs. Native character persistence owns body/inventory/skills/waypoint; no writes to role position, health, inventory or SQLite.",
+    "native_party": 4
+  },
+  "role_semantics": {
+    "guard": "native party guard, bounded patrol and damage-source/explicit party-distress defense using native primary",
+    "merchant": "native invited/accepted trade transfers starter cheese to visitor",
+    "medic": "native invited/accepted trade transfers starter minor potion to visitor; medical supply role, not a healing spell claim",
+    "visitor": "bounded movement, native trade consent and use of the received potion",
+    "self_preservation": "each role independently reacts every owner frame: native roll away from recent damage, own potion/cheese use, bounded return to home; no AI disable, health/inventory/position writes or extra supplies"
+  },
+  "observation": {
+    "permissions": "self client fields and explicitly visible peer within24 voxels and terrain ray LOS; per-role private/relationship memory only through authenticated access",
+    "max_age_ns": 500000000,
+    "judge_input": false,
+    "permission": "NA_PLAYER|NA_TEAM, own client and explicit authenticated native-party distress; target geometry from recipient client within24 voxels and LOS"
+  },
+  "limits": {
+    "memory_bytes_per_role": 1280,
+    "replay_entries_per_role": 64,
+    "actions_per_role": 10000,
+    "trace_records_per_process": 100000,
+    "event_ingress_batch": 12,
+    "truth_channel": 64,
+    "active_actions_per_role": 1,
+    "startup_seconds": 600,
+    "process_wall_slack_seconds": 180,
+    "model_requests": 0,
+    "model_cost": 0
+  },
+  "acceptance": {
+    "continuous_wall_seconds_min": 1800,
+    "concurrent_roles": 4,
+    "events_min": 1000,
+    "recovery_transitions": 3,
+    "isolation_violations_max": 0,
+    "duplicate_executions_max": 0,
+    "cross_world_executions_max": 0,
+    "actual_interruptions_min": 1,
+    "native_barter_min": 1,
+    "native_medical_supply_min": 1,
+    "native_potion_use_min": 1,
+    "require_all_roles_alive": true
+  },
+  "persistence": {
+    "native": "normal character removal, logout, server shutdown; independently inspect native SQLite before and after each restore",
+    "agent": "versioned fixed four-role state; exact world marker and CharacterId roster, pending/unknown refuse restore; fresh UID bindings; never restore positions from Agent memory",
+    "native_position": "native waypoint only, not arbitrary last XYZ",
+    "replay": "64-event bounded window accepts unseen out of order; exact duplicates suppress, changed payload conflicts, older IDs reject",
+    "world_binding": "Per-native-baseline random UUID token preserved by copies plus native map FNV1a64 checked before Server startup, and independent SHA256 map verification. Fixed scene generation6001 alone is not a persistent world identity.",
+    "state_schema": "veloren-v06-state-v2",
+    "native_save_binding": "Agent checkpoint is committed only after normal native logout/server shutdown, binds the closed native db.sqlite FNV1a64 generation. Admission checks it before Server startup; an actually older native save must reject. This is conservative consistency, not a cross-file atomic transaction or power-loss guarantee."
+  },
+  "qualification": "Windows x64 fixed seed424242 structured no-render autonomous saved-character NPC roles only. Does not qualify ambient NPC/RTSim takeover, arbitrary medicine/trade economics, human control, visuals, rendered performance or8hour reliability.",
+  "evidence_policy": "Local runs only; failures and denominator retained; GitHub writes manually authorized per operation",
+  "runner": "one independent in-flight action per role, all four native inputs tick together; no sequential action waiting across roles"
+}

@@ -1,0 +1,5 @@
+in_search_area,reachable_loot,at_site,decision
+0,*,*,approach
+*,1,*,retrieve
+*,*,0,approach
+*,*,*,finish_search

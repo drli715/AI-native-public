@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "observation_functional_test",
+  "version": "1.0.0",
+  "name": "Observation Functional Tests",
+  "environment": "client",
+  "entrypoints": {"client": ["org.ainative.verification.FunctionalTest","org.ainative.verification.GamerAcceptance"]},
+  "depends": {"minecraft": "1.20.1", "native_observation": "*", "fabric-api": "*"}
+}

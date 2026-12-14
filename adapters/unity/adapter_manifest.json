@@ -1,0 +1,20 @@
+{
+  "schema": "native-agent-unity-adapter-description-v1",
+  "adapter_id": "unity.actor.v1",
+  "plugin_version": "0.19.0",
+  "shared_core": "0.17.0",
+  "abi": "1.15",
+  "platform": "Windows x64",
+  "unity": "2022.3.62f1c1",
+  "coordinates": {"frame":"unity.left.xyz.m","scale":1},
+  "directions": ["gamer"],
+  "permissions": ["player"],
+  "execution_thread": "Unity main thread",
+  "observation": "actor.position -> position : vector3",
+  "commands": [
+    {"capability":"actor.move","parameters":{"destination":"vector3 in metres"},"result":"running followed by host-confirmed succeeded/failed/cancelled"},
+    {"capability":"actor.interact","parameters":{},"result":"INativeAgentInteractable host-confirmed result"}
+  ],
+  "features": ["observe","results","idempotent action identity","query","cancel","lifecycle"],
+  "missing": ["navigation","collision movement","QA environment administration","Teammate/NPC requirements","image observation","VR/performance qualification"]
+}

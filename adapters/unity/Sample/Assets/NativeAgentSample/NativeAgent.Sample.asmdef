@@ -1,0 +1,1 @@
+{"name":"NativeAgent.Sample","references":["NativeAgent.Unity","NativeAgent.CSharp"],"allowUnsafeCode":true}

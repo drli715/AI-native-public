@@ -1,0 +1,21 @@
+{
+  "schema_version":"1.0.0","adapter_id":"qa2048.v021",
+  "host":{"build":"MIT2048-90343eb-QA-0.21.0","host_id":2102048,"instance_id":1,"world_generation":1,"protocol":"NAP1","transport":"message","features":["observe","results","idempotent","lifecycle"],"granted_permissions":["player","qa","environment_admin"]},
+  "coordinates":{"frame":"non_spatial","meters_per_host_unit":1},
+  "observe":{"command":"inspect","thread":"host_main","max_age_ns":1000000000,"fields":[
+    {"source":"score","target":"score","kind":"int","permissions":["player"],"required":true},
+    {"source":"legal","target":"legal","kind":"int","permissions":["player"],"required":true},
+    {"source":"moves","target":"moves","kind":"int","permissions":["player"],"required":true},
+    {"source":"episode","target":"episode","kind":"int","permissions":["player"],"required":true},
+    {"source":"maximum","target":"maximum","kind":"int","permissions":["player"],"required":true},
+    {"source":"board","target":"board","kind":"text","permissions":["player"],"required":true},
+    {"source":"qa_seed","target":"qa_seed","kind":"int","permissions":["qa"],"required":true}
+  ]},
+  "directions":["qa","gamer"],
+  "mappings":[
+    {"capability":"puzzle.slide","command":"move","permissions":["player"],"directions":["qa","gamer"],"thread":"host_main","idempotent":true,"parameters":[{"name":"choice","argument":"direction","kind":"int","required":true,"min":0,"max":3}]},
+    {"capability":"qa.fault","command":"set_fault","permissions":["environment_admin"],"directions":["qa"],"thread":"host_main","idempotent":false,"parameters":[{"name":"mode","argument":"mode","kind":"int","required":true,"min":0,"max":5}]},
+    {"capability":"qa.truth","command":"truth","permissions":["qa"],"directions":["qa"],"thread":"host_main","idempotent":false,"parameters":[]}
+  ],
+  "requirements":[{"capability":"puzzle.slide","directions":["qa","gamer"]},{"capability":"qa.fault","directions":["qa"]},{"capability":"qa.truth","directions":["qa"]}]
+}

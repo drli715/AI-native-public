@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:native-agent:protocol:1.0.0",
+  "title": "Native Agent semantic messages v1.0",
+  "oneOf": [{"$ref": "#/$defs/action"}, {"$ref": "#/$defs/observation"}],
+  "$defs": {
+    "uint64": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+    "id": {"type": "integer", "minimum": 1, "maximum": 18446744073709551615},
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,63}$"},
+    "protocol": {"type": "object", "required": ["major", "minor", "min_reader_minor"], "properties": {"major": {"const": 1}, "minor": {"type": "integer", "minimum": 0, "maximum": 4294967295}, "min_reader_minor": {"const": 0}}},
+    "identity": {"type": "object", "additionalProperties": false, "required": ["host_id", "instance_id", "world_generation", "session_id", "agent_id"], "properties": {"host_id": {"$ref": "#/$defs/id"}, "instance_id": {"$ref": "#/$defs/id"}, "world_generation": {"$ref": "#/$defs/id"}, "session_id": {"$ref": "#/$defs/id"}, "agent_id": {"$ref": "#/$defs/id"}}},
+    "value": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "bool"}, "value": {"type": "boolean"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "int"}, "value": {"type": "integer", "minimum": -9223372036854775808, "maximum": 9223372036854775807}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "real"}, "value": {"type": "number"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "text"}, "value": {"type": "string", "maxLength": 95}, "encoding": {"const": "UTF-8 bytes including terminator <=96"}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "vector3"}, "value": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}}},
+        {"type": "object", "additionalProperties": false, "required": ["kind", "value"], "properties": {"kind": {"const": "entity"}, "value": {"$ref": "#/$defs/id"}}}
+      ]
+    },
+    "parameters": {"type": "object", "maxProperties": 8, "propertyNames": {"$ref": "#/$defs/name"}, "additionalProperties": {"$ref": "#/$defs/value"}},
+    "action": {"type": "object", "required": ["type", "protocol", "identity", "action_id", "capability", "parameters", "observation_sequence", "deadline_monotonic_ns", "valid_until_tick", "priority"], "properties": {"type": {"const": "action"}, "protocol": {"$ref": "#/$defs/protocol"}, "identity": {"$ref": "#/$defs/identity"}, "action_id": {"$ref": "#/$defs/id"}, "capability": {"$ref": "#/$defs/name"}, "parameters": {"$ref": "#/$defs/parameters"}, "observation_sequence": {"$ref": "#/$defs/id"}, "deadline_monotonic_ns": {"$ref": "#/$defs/uint64"}, "valid_until_tick": {"$ref": "#/$defs/uint64"}, "priority": {"type": "integer", "minimum": -100, "maximum": 100}}},
+    "observation": {"type": "object", "required": ["type", "protocol", "identity", "sequence", "host_tick", "simulation_ns", "sampled_monotonic_ns", "wall_utc_ms", "permissions", "state"], "properties": {"type": {"const": "observation"}, "protocol": {"$ref": "#/$defs/protocol"}, "identity": {"$ref": "#/$defs/identity"}, "sequence": {"$ref": "#/$defs/id"}, "host_tick": {"$ref": "#/$defs/uint64"}, "simulation_ns": {"$ref": "#/$defs/uint64"}, "sampled_monotonic_ns": {"$ref": "#/$defs/uint64"}, "wall_utc_ms": {"$ref": "#/$defs/uint64"}, "permissions": {"type": "integer", "minimum": 1, "maximum": 15}, "state": {"$ref": "#/$defs/parameters"}}}
+  }
+}

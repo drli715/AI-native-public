@@ -1,0 +1,6 @@
+can_recover,goal_reached,needs_recovery,recovering,decision
+0,*,*,*,resume
+*,1,*,*,resume
+*,*,1,*,recover
+*,*,*,1,recover
+*,*,*,*,resume

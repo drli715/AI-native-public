@@ -1,0 +1,22 @@
+{
+  "schema":"veloren-teammate-taskpack-v1",
+  "version":"0.1.0",
+  "world_seed":424242,
+  "evaluation":[
+    {"id":"follow-east","family":"follow","variant":0,"offset":[4,0],"goal":"follow the native party leader through a short route and remain within3 voxels, both alive"},
+    {"id":"follow-north","family":"follow","variant":1,"offset":[0,4],"goal":"follow the native party leader through a short route and remain within3 voxels, both alive"},
+    {"id":"assist-east","family":"assist","variant":0,"offset":[4,0],"goal":"assist the party against one ordinary native hostile rat; actual teammate damage and native target death required"},
+    {"id":"assist-north","family":"assist","variant":1,"offset":[0,4],"goal":"assist the party against one ordinary native hostile rat; actual teammate damage and native target death required"},
+    {"id":"support-east","family":"support","variant":0,"offset":[3,0],"goal":"guard the leader against a nearby ordinary native hostile rat; teammate contributes native damage and leader survives"},
+    {"id":"support-north","family":"support","variant":1,"offset":[0,3],"goal":"guard the leader against a nearby ordinary native hostile rat; teammate contributes native damage and leader survives"},
+    {"id":"replace-east","family":"replace","variant":0,"offset":[4,0],"goal":"interrupt an ongoing move, stop it, accept replacement and reach the new destination within1.5XY/3Z"},
+    {"id":"replace-north","family":"replace","variant":1,"offset":[0,4],"goal":"interrupt an ongoing move, stop it, accept replacement and reach the new destination within1.5XY/3Z"},
+    {"id":"disconnect-east","family":"disconnect","variant":0,"offset":[4,0],"goal":"actual leader logout is detected, teammate becomes neutral; reconnect requires a fresh command"},
+    {"id":"disconnect-north","family":"disconnect","variant":1,"offset":[0,4],"goal":"actual leader logout is detected, teammate becomes neutral; reconnect requires a fresh command"},
+    {"id":"takeover-east","family":"takeover","variant":0,"offset":[4,0],"goal":"neutralize before local manual controller takes teammate; agent cannot drive it; return neutral and require a new order"},
+    {"id":"takeover-north","family":"takeover","variant":1,"offset":[0,4],"goal":"neutralize before local manual controller takes teammate; agent cannot drive it; return neutral and require a new order"}
+  ],
+  "paired":"cooperative local C++ policy and direct fixed policy; identical native save, observation, capabilities and budgets",
+  "events":"at least100 genuinely published, uniquely numbered instructions/interruption/disconnect events across all12 candidate cases; repeats and stale inputs excluded from denominator",
+  "success":"independent audit of raw native server samples; policy proposals never establish game success"
+}

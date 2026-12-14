@@ -1,0 +1,9 @@
+{
+  "name": "com.nativeagent.runtime",
+  "version": "0.19.0",
+  "displayName": "Native Agent Runtime",
+  "description": "Unity main-thread adapter over the unchanged Native Agent C ABI.",
+  "unity": "2022.3",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "samples": [{"displayName":"Native Agent Acceptance","description":"Deterministic functional host scenario and build entry points.","path":"Samples~/Acceptance"}]
+}

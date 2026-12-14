@@ -1,0 +1,5 @@
+stocked,prerequisites_ready,ingredients_ready,decision
+1,*,*,stocked
+*,0,*,gather_prerequisites
+*,*,0,gather_ingredients
+*,*,*,craft

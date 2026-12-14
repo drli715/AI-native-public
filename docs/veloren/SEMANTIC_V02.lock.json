@@ -1,0 +1,20 @@
+{
+  "schema": "native-agent-veloren-semantic-v1",
+  "revision": 2,
+  "revision_reason": "Correct invalid view-distance configuration to the pinned server minimum of 6 after cycle-004 rejected max=3; action samples and every acceptance threshold unchanged. Revision 1 and failures retained in local evidence.",
+  "recorded_on": "2026-11-10",
+  "adapter_version": "0.2.0",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "build_reference": "BUILD_V00.lock.json",
+  "bridge_reference": "BRIDGE_V01.lock.json",
+  "core_change": false,
+  "scene": {"world_seed": 424242, "map": "V00 map.bin copied to a new local evidence directory", "players": 1, "agents": 1, "view_distance": 6, "external_models": 0, "client": "real Veloren Client::tick with a local TCP Server::tick; no renderer in this V02 harness"},
+  "identity": "pinned game build + host instance nonce + world generation + server Uid + incarnation + core session/agent; never an ECS index",
+  "observations": {"source": "local player's client-synchronized ECS only", "permission": "NA_PLAYER", "fields": ["self.position", "self.velocity", "self.health", "self.energy", "self.alive", "self.attacking", "self.wielding", "self.uid"], "missing": "reject incomplete snapshot; never fill missing values with zero", "coordinates": "Veloren world XYZ, Z up, one unit per voxel; velocity units per simulation second", "max_age_ns": 500000000},
+  "capabilities": ["veloren.move", "veloren.stop", "veloren.primary"],
+  "confirmation": {"source": "isolated server ECS read after Server::tick, matched by Uid/world/action; never client prediction", "move": "projected XY displacement >= 0.25 voxel along requested unit direction", "stop": "XY speed <= 0.1 voxel/s for three distinct server ticks after dispatch", "primary": "server transitions from non-attack to attack, then back to non-attack after input release; confirms a swing only, never damage or loot", "timeout_seconds": 10, "on_unknown": "stop inputs, preserve unknown, query actual host; no execute retry"},
+  "limits": {"observation_fields": 8, "registered_entities": 1, "mappings": 3, "parameters_per_action": 1, "active_game_actions": 1, "native_actions_per_agent": 8, "native_actions_total": 128, "native_dispatches": 32, "truth_channel": 8, "trace_events": 30000, "full": "explicit NA_BACKPRESSURE/error; no silent truncation of critical results; released action IDs remain below core high-water mark and cannot execute again"},
+  "acceptance": {"confirmed_actions_min": 100, "samples": {"move": 40, "stop": 40, "primary": 20}, "duplicate_effects_max": 0, "cross_world_execution_max": 0, "mandatory_errors": ["duplicate observation", "out-of-order observation", "stale observation", "expired wall deadline", "expired simulation tick", "duplicate action", "changed parameters for same action ID", "out-of-order action ID", "permission error", "foreign world", "foreign UID", "repeat dispatch", "repeat receipt", "unknown execute retry", "queue capacity"]},
+  "scope": "V02 structured observation and real controller/effect loop only; no V03 recovery, rendered V02 performance, combat damage, business task or new platform qualification",
+  "evidence_policy": "new ignored runs/veloren/V02/cycle-NNN; freeze plan before execution; keep failed cycles; no GitHub upload without explicit instruction"
+}

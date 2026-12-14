@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:native-agent:adapter-manifest:1.0.0",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","adapter_id","host","coordinates","observe","directions","mappings","requirements"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},"adapter_id":{"$ref":"#/$defs/name"},
+    "host":{"type":"object","additionalProperties":false,"required":["build","host_id","instance_id","world_generation","protocol","transport","features","granted_permissions"],"properties":{
+      "build":{"type":"string","minLength":1,"maxLength":63},"host_id":{"$ref":"#/$defs/uint64"},"instance_id":{"$ref":"#/$defs/uint64"},"world_generation":{"$ref":"#/$defs/uint64"},"protocol":{"$ref":"#/$defs/name"},"transport":{"enum":["function","message"]},"features":{"type":"array","items":{"enum":["observe","results","query","cancel","reset","idempotent","lifecycle"]},"uniqueItems":true},"granted_permissions":{"$ref":"#/$defs/permissions"}}},
+    "coordinates":{"type":"object","additionalProperties":false,"required":["frame","meters_per_host_unit"],"properties":{"frame":{"$ref":"#/$defs/name"},"meters_per_host_unit":{"type":"number","exclusiveMinimum":0}}},
+    "observe":{"type":"object","additionalProperties":false,"required":["command","thread","max_age_ns","fields"],"properties":{"command":{"type":"string","pattern":"^[A-Za-z0-9_.-]{0,63}$"},"thread":{"$ref":"#/$defs/thread"},"max_age_ns":{"type":"integer","minimum":1,"maximum":18446744073709551615},"fields":{"type":"array","maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["source","target","kind","permissions","required"],"properties":{"source":{"$ref":"#/$defs/name"},"target":{"$ref":"#/$defs/name"},"kind":{"$ref":"#/$defs/kind"},"permissions":{"$ref":"#/$defs/permissions"},"required":{"type":"boolean"}}}}}},
+    "directions":{"$ref":"#/$defs/directions"},
+    "mappings":{"type":"array","maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["capability","command","permissions","directions","thread","idempotent","parameters"],"properties":{"capability":{"$ref":"#/$defs/name"},"command":{"$ref":"#/$defs/name"},"query":{"$ref":"#/$defs/name"},"cancel":{"$ref":"#/$defs/name"},"permissions":{"$ref":"#/$defs/permissions"},"directions":{"$ref":"#/$defs/directions"},"thread":{"$ref":"#/$defs/thread"},"idempotent":{"type":"boolean"},"parameters":{"type":"array","maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["name","argument","kind","required"],"properties":{"name":{"$ref":"#/$defs/name"},"argument":{"$ref":"#/$defs/name"},"kind":{"$ref":"#/$defs/kind"},"required":{"type":"boolean"},"min":{"type":"number"},"max":{"type":"number"}}}}}}},
+    "requirements":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["capability","directions"],"properties":{"capability":{"$ref":"#/$defs/name"},"directions":{"$ref":"#/$defs/directions"}}}}
+  },
+  "$defs":{
+    "name":{"type":"string","pattern":"^[A-Za-z0-9_.-]{1,63}$"},
+    "uint64":{"type":"integer","minimum":0,"maximum":18446744073709551615},
+    "directions":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["qa","gamer","teammate","npc"]}},
+    "permissions":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["player","team","qa","environment_admin"]}},
+    "kind":{"enum":["bool","int","real","text","vector3","entity"]},
+    "thread":{"enum":["any","host_main"]}
+  }
+}

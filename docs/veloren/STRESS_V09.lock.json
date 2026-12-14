@@ -1,0 +1,23 @@
+{
+  "task": "V09",
+  "revision": 2,
+  "profile": "0.1 semantic, Windows x64, fixed local transport workload",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "core": "0.17.0 / ABI 1.15",
+  "world_seed": 424242,
+  "site": "Bohakan",
+  "render": "Native Voxygen, Direct3D12, default graphics preset, 1280x720 window, view distance 6, FOV 70, camera distance 7, one startup GPU readback. No FPS claim.",
+  "roles": ["Gamer","Teammate","Guard","Merchant","Medic","Visitor"],
+  "clients": 6,
+  "admission": "All six join one native party. Before timed host ownership, Gamer and Guard can respond with their existing native starter weapons to an identified damage source reported by a party member and visible from the defender. Require six quiet seconds and six live neutral actors, with a 60-second hard setup deadline. Record every startup hit and controller transition. Original workload, timers, outcomes, rendering, native AI and numeric gates remain in effect.",
+  "server": "One native loopback server thread, six native Clients in the same process, one real viewport",
+  "stages": ["prepare","performance","baseline","soak","faults"],
+  "duration_seconds": {"performance":[60,1800],"baseline":[60,1800],"soak":[60,28800],"faults":[5,30]},
+  "workload": "One six-way batch every two seconds. Alternate native move and stop. Move toward alternating two-voxel offsets around each spawn. The six real directional core hosts handle commands in the loaded arms. The control arm applies the same schedule directly to native controllers. This profiles transport, observation, dispatch and receipt, not full V04-V06 business policies.",
+  "model_requests": 0,
+  "performance": {"combined_core_and_adapter_p99_ns":500000,"clock":"native monotonic per rendered frame; no subtraction of independent percentile estimates","report":["total frame","simulation tick","game query","render","late frames/ticks","action failures","queue peak","process private bytes","working set","handles"]},
+  "reliability": {"continuous_soak_seconds":28800,"crashes":0,"deadlocks":0,"duplicate_or_missing_confirmations":0,"cross_session_effects":0,"max_pending":6,"max_frame_or_tick_gap_seconds":10,"minimum_rendered_fraction":0.99,"minimum_batch_fraction":0.9,"minimum_success_fraction_per_role_and_kind":0.5,"effect":"owned UID; after at least three server ticks, move projected displacement >=0.15 voxels or native controller neutral and all velocity components <=0.1","action_deadline_ms":1500},
+  "resource_gate": {"settling_hours":1,"sample_interval_seconds":5,"hourly_medians":["private_bytes","working_set","handles"],"maximum_linear_growth_MiB_per_hour":32,"maximum_post_settling_growth_MiB":256,"maximum_handle_growth_per_hour":16,"maximum_post_settling_handle_growth":128},
+  "faults": "Fresh same-composition native process. Inject foreign world and foreign session packets into the Gamer host before valid delivery, then duplicate each native role dispatch. Require identity rejection and exactly one delivery/independent native receipt per action.",
+  "retry": "Preserve first abnormal process exit, repair its cause and restart in a fresh attempt. Preserve and stop after the second abnormal exit. No automatic blind retries."
+}

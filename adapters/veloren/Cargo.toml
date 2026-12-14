@@ -1,0 +1,12 @@
+[package]
+name = "veloren-native-agent"
+version = "0.6.0"
+edition = "2024"
+license = "Unlicense"
+publish = false
+description = "Owner-thread Windows C ABI bridge for the pinned Native Agent core"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

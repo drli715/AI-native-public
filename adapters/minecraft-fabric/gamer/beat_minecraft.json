@@ -1,0 +1,14 @@
+{
+  "targetEyes": 14,
+  "minimumEyes": 12,
+  "placeSpawnNearEndPortal": true,
+  "barterPearlsInsteadOfEndermanHunt": true,
+  "sleepThroughNight": true,
+  "rePickupCraftingTable": true,
+  "foodUnits": 96,
+  "requiredBeds": 10,
+  "minBuildMaterialCount": 5,
+  "buildMaterialCount": 64,
+  "rePickupSmoker": true,
+  "rePickupFurnace": true
+}

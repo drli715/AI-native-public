@@ -1,0 +1,9 @@
+# Each row lists expected results in binary counting order. The first input is the most significant bit.
+ActivityBudget KeepWorking Stalled TimedOut TimedOut Exhausted Exhausted Exhausted Exhausted Complete Complete Complete Complete Complete Complete Complete Complete
+EquipmentChoice Keep Upgrade Keep Keep Equip Equip Equip Equip
+InteractionReadiness Approach Approach Prepare Activate
+LootRecovery Approach Approach Approach Approach Approach FinishSearch Retrieve Retrieve
+RecipePreparation GatherPrerequisites GatherPrerequisites GatherIngredients Craft Stocked Stocked Stocked Stocked
+RecoveryMode Resume Resume Resume Resume Resume Resume Resume Resume Resume Recover Recover Recover Resume Resume Resume Resume
+SustainedUse ContinueUse TimedOut Finished Finished Interrupted Interrupted Interrupted Interrupted
+WaypointPursuit Abandon Abandon Pursue Abandon Arrived Arrived Arrived Arrived

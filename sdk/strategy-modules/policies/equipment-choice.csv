@@ -1,0 +1,5 @@
+slot_empty,same_equipment,upgrade_allowed,decision
+1,*,*,equip
+*,1,*,keep
+*,*,1,upgrade
+*,*,*,keep

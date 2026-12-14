@@ -1,0 +1,6 @@
+{
+  "required": true,
+  "package": "org.ainative.minecraft.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["VanillaInput"]
+}

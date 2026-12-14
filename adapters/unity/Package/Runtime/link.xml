@@ -1,0 +1,4 @@
+<linker>
+  <assembly fullname="NativeAgent.CSharp" preserve="all" />
+  <assembly fullname="NativeAgent.Unity" preserve="all" />
+</linker>

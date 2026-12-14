@@ -1,0 +1,19 @@
+{
+  "schema": "native-agent-veloren-v03-lifecycle-lock-v1",
+  "revision": 1,
+  "recorded_on": "2026-11-10",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "build_reference": "BUILD_V00.lock.json",
+  "semantic_reference": "SEMANTIC_V02.lock.json",
+  "adapter_version": "0.3.0",
+  "core_change": false,
+  "scene": {"seed": 424242, "players": 1, "agents": 1, "view_distance": 6, "rendered": false, "models": 0, "tick_target_hz": 30, "worlds": "two isolated save copies with distinct persistent world IDs"},
+  "lifecycle": ["actual server simulation pause/resume with unchanged tick/time", "native self-kill command and native respawn; no direct component writes", "two real server/world instances and old-world lease rejection", "actual server disconnect and client observation", "neutral confirmed handoff to manual-controller owner and return to fresh Agent binding"],
+  "persistence": {"format": 1, "identity": "build + protocol + persistent world ID + map fingerprint + native persistent character ID; fresh runtime/Uid/session mapping on each process", "memory": "bounded application action journal: high-water action ID, reserved dispatch budget, confirmed count, last authorized observed position; no FFI handles", "authority": "native SQLite character/inventory/skills/waypoint; restore through native character load, never memory-to-ECS writes", "position": "Veloren persists waypoint rather than arbitrary current position; confirmed movement is historical memory, not a promise of position persistence", "unknown": "durable intent precedes submit/execute; pending recovery blocks all new executes, only live read-only reconciliation; unresolved transient effects remain unknown", "commit": "checksummed bounded append journal with sync_all and staged checkpoint; interrupted partial/staged writes fail closed; budgets never replenished", "integrity": "FNV-1a accidental corruption check, not authentication; save files are trusted local data"},
+  "faults": ["before_submit", "after_submit", "executing", "effect_confirmed", "memory_commit", "checkpoint_update"],
+  "rejections": ["corrupt journal", "truncated journal", "incompatible version", "foreign build", "changed world ID", "changed map", "foreign persistent character", "journal capacity", "replayed action ID", "unknown execution retry", "interrupted checkpoint"],
+  "limits": {"journal_bytes": 65536, "checkpoint_bytes": 4096, "trace_events": 30000, "truth_channel": 8, "game_actions": 1, "dispatch_budget": 128, "per_wait_seconds": 20, "startup_seconds": 600},
+  "acceptance": {"lifecycle_cases_required": 5, "normal_new_process_restores": 1, "kill_points_required": 6, "all_rejections_required": true, "duplicate_executions_max": 0, "cross_world_executions_max": 0, "lost_confirmed_memory_max": 0, "budget_reset_max": 0, "independent_raw_trace_and_sqlite_audit": true, "v02_100_action_regression": true, "v01_abi_regression": true},
+  "scope": "Windows no-render lifecycle and conservative local process recovery only; no globally exactly-once game effects, power-loss durability, three-direction business qualification or V09 performance claim",
+  "evidence_policy": "freeze PLAN before execution in fresh ignored runs/veloren/V03/cycle-NNN; keep failures and kill cases; no remote writes"
+}

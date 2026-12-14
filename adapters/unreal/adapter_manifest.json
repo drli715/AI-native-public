@@ -1,0 +1,20 @@
+{
+  "schema": "native-agent-ue-adapter-v1",
+  "adapter_id": "ue.actor.v1",
+  "plugin_version": "0.18.0",
+  "core": {"version":"0.17.0","abi":"1.15","operations":133,"dll_sha256":"6cf6f9cc1972d9f63a928670b5ef882250a46255c04a6dbbc08423597dd8f0aa"},
+  "engine": {"version":"5.8.3","changelist":58210709,"platform":"Win64"},
+  "runtime_manifest_source": "NativeAgentRuntime/Source/NativeAgentRuntime/Private/NativeAgentComponent.cpp:Connect",
+  "identity": "world unique ID, component unique ID, monotonic generation; reconnect creates fresh session/agent identity",
+  "observations": [{"source":"actor.position","target":"position","kind":"vector3","permissions":"player","unit":"metres","max_age_ns":1000000000}],
+  "capabilities": [
+    {"name":"actor.move","command":"actor.move","parameters":{"destination":"vector3 metres"},"host_parameter":"destination_cm","preconditions":"live movable actor, connected, unpaused, fresh observation, no active move","completion":"actual Unreal transform reaches destination; collision is failure","thread":"game","permission":"player","query":"actor.query","cancel":"actor.cancel"},
+    {"name":"actor.interact","command":"actor.interact","parameters":{},"preconditions":"live target implements NativeAgentInteractable; target authorizes effect","completion":"game interface confirms success/failure","thread":"game","permission":"player","query":"actor.query","cancel":"actor.cancel"}
+  ],
+  "coordinate_system": {"host":"UE left-handed XYZ centimetres","core":"same axes, metres","scale":0.01},
+  "directions": ["gamer"],
+  "unsupported": ["environment reset","QA truth","remote external command transport","navigation/pathfinding","automatic cross-process game restoration","VR qualification"],
+  "lifecycle": ["BeginPlay bind","EndPlay drain","OnUnregister drain","pause/resume","fresh-identity reconnect","world travel"],
+  "result_consistency": "live retained action record suppresses identical action ID; completed release advances core high-water; unknown outcomes never automatically replay",
+  "consistency_test": "NativeAgentSample plus NativeAgent.Runtime.PIE C++ automation"
+}

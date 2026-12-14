@@ -1,0 +1,5 @@
+arrived,usable,expired,decision
+1,*,*,arrived
+*,0,*,abandon
+*,*,1,abandon
+*,*,*,pursue

@@ -1,0 +1,26 @@
+{
+  "schema": "veloren-gamer-taskpack-v1",
+  "version": "0.3.0",
+  "map_seed": 424242,
+  "families": ["navigate", "deliver", "combat"],
+  "evaluation": [
+    {"seed":701,"offset":[0,6]},
+    {"seed":702,"offset":[2,7]},
+    {"seed":703,"offset":[-2,8]},
+    {"seed":704,"offset":[3,6]},
+    {"seed":705,"offset":[-3,7]},
+    {"seed":706,"offset":[0,10]},
+    {"seed":707,"offset":[2,9]},
+    {"seed":708,"offset":[-2,10]}
+  ],
+  "development": [{"seed":9001,"offset":[0,6]}],
+  "delivery_item": "common.items.food.apple",
+  "delivery_ownership": {"kind":"native LootOwnerKind::Player(controlled UID)","soft":false,"seconds":180,"scope":"player-owned mission drop; native ownership rules unchanged"},
+  "placement": "same task XY; native try_find_ground plus bounded native solid-sprite support fallback; verified loaded clear space/support, spawn ground Z+0.1; reject height change>3",
+  "enemy": {"body":"QuadrupedSmall.Rat.Male","alignment":"Enemy","ai":true,"health":"native default","loadout":"native default","initial_facing":"home"},
+  "destination_radius": 1.5,
+  "delivery_drop_radius": 3.0,
+  "max_z_difference": 3.0,
+  "max_actions": 128,
+  "timeout_seconds": 120
+}

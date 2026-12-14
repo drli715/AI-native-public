@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "native_observation",
+  "version": "${version}",
+  "name": "Native Observation",
+  "description": "Records observations from a local single-player world as JSON Lines.",
+  "environment": "client",
+  "mixins": ["native-observation.mixins.json"],
+  "entrypoints": {
+    "client": ["org.ainative.minecraft.ObservationMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

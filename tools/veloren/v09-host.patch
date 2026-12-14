@@ -1,0 +1,142 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index b8ba11736ddf0d851addd09f43e617107c3d0f27..c0e635c0888821ce5304b4ef024b1fdd73d5a656 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -8857,6 +8857,24 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "veloren-agent-v09"
++version = "0.1.0"
++dependencies = [
++ "image",
++ "serde_json",
++ "specs",
++ "tokio",
++ "vek 0.17.2",
++ "veloren-client",
++ "veloren-common",
++ "veloren-native-agent",
++ "veloren-server",
++ "veloren-vision",
++ "veloren-voxygen",
++ "winit",
++]
++
+ [[package]]
+ name = "veloren-client"
+ version = "0.18.0"
+@@ -9094,6 +9112,10 @@ dependencies = [
+  "veloren-common-state",
+ ]
+ 
++[[package]]
++name = "veloren-native-agent"
++version = "0.6.0"
++
+ [[package]]
+ name = "veloren-network"
+ version = "0.3.0"
+@@ -9282,6 +9304,14 @@ dependencies = [
+  "veloren-world",
+ ]
+ 
++[[package]]
++name = "veloren-vision"
++version = "0.3.9"
++dependencies = [
++ "serde",
++ "serde_json",
++]
++
+ [[package]]
+ name = "veloren-voxygen"
+ version = "0.18.0"
+diff --git a/Cargo.toml b/Cargo.toml
+index a9cd7f5f9f2a1a900393cf99619088d3705593f9..96f42ce95a6861cc17e0f8f63474588718e2d529 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -21,6 +21,7 @@ members = [
+     "server/agent",
+     "server-cli",
+     "voxygen",
++    "v09-host",
+     "voxygen/anim",
+     "voxygen/credentialstore",
+     "voxygen/egui",
+diff --git a/server/src/events/entity_manipulation.rs b/server/src/events/entity_manipulation.rs
+index 1f15a120e9df9fada5fd9ddb70563ab556b7ae4d..0d974da7ea4cf6fada48311b71cb728ecafdcb4d 100644
+--- a/server/src/events/entity_manipulation.rs
++++ b/server/src/events/entity_manipulation.rs
+@@ -594,6 +594,9 @@ impl ServerEvent for DestroyEvent {
+             if let Some(mut health) = data.healths.get_mut(ev.entity) {
+                 if !health.is_dead {
+                     health.is_dead = true;
++                    if let Some(uid) = data.uids.get(ev.entity) {
++                        crate::native_agent_life::record_dead(uid.0.get(), f64::from(health.current()));
++                    }
+ 
+                     if let Some(pos) = data.positions.get(ev.entity).copied() {
+                         data.entities_died_last_tick.0.push((ev.entity, pos));
+diff --git a/server/src/lib.rs b/server/src/lib.rs
+index e78fe38748fb858b7b504f5cae0d19e8b1cc0589..555b6112f4eae96c94c8ed5bda67aa318d74e7a7 100644
+--- a/server/src/lib.rs
++++ b/server/src/lib.rs
+@@ -1919,3 +1919,6 @@ pub fn remove_admin(
+         },
+     }
+ }
++
++#[path = "../../../candidate/source/adapters/veloren/game/visual/native_life.rs"]
++pub mod native_agent_life;
+diff --git a/v09-host/Cargo.toml b/v09-host/Cargo.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..536a646c95453040c82dab592ed568ed14a24e6e
+--- /dev/null
++++ b/v09-host/Cargo.toml
+@@ -0,0 +1,24 @@
++[package]
++name = "veloren-agent-v09"
++version = "0.1.0"
++edition.workspace = true
++publish = false
++autobins = false
++
++[[bin]]
++name = "veloren-agent-v09"
++path = "../../candidate/source/adapters/veloren/game/v09_main.rs"
++
++[dependencies]
++common = { package = "veloren-common", path = "../common" }
++server = { package = "veloren-server", path = "../server" }
++veloren-client = { path = "../client" }
++veloren-voxygen = { path = "../voxygen" }
++veloren-native-agent = { path = "../../candidate/source/adapters/veloren" }
++veloren-vision = { path = "../../candidate/source/adapters/veloren/vision" }
++image.workspace = true
++serde_json.workspace = true
++specs.workspace = true
++tokio = { workspace = true, features = ["rt-multi-thread"] }
++vek.workspace = true
++winit = { version = "0.30.12", features = ["serde"] }
+diff --git a/voxygen/src/lib.rs b/voxygen/src/lib.rs
+index eafe9f369b3e3ee6af9b1733578c2df24e8ba3ea..0d87565152998812bae3dc4f1b766cb791ce7e65 100644
+--- a/voxygen/src/lib.rs
++++ b/voxygen/src/lib.rs
+@@ -157,3 +157,5 @@ pub trait PlayState {
+     /// Determines whether egui will be rendered for this play state
+     fn egui_enabled(&self) -> bool;
+ }
++
++include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../candidate/source/adapters/veloren/game/visual/voxygen_exports.rs"));
+diff --git a/voxygen/src/scene/figure/mod.rs b/voxygen/src/scene/figure/mod.rs
+index 522d5cf8f58a953b78d8609860dbc616507ee689..b806b05271952316ac3147e124f3c5016aff3bef 100644
+--- a/voxygen/src/scene/figure/mod.rs
++++ b/voxygen/src/scene/figure/mod.rs
+@@ -8662,3 +8662,5 @@ fn figure_bone_data_from_anim(
+ ) -> &[FigureBoneData] {
+     bytemuck::cast_slice(mats)
+ }
++
++include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../candidate/source/adapters/veloren/game/visual/figure_bounds.rs"));

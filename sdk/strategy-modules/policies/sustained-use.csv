@@ -1,0 +1,5 @@
+interrupted,effect_finished,expired,decision
+1,*,*,interrupted
+*,1,*,finished
+*,*,1,timed_out
+*,*,*,continue_use

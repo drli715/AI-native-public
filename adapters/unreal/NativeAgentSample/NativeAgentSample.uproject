@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "DisableEnginePluginsByDefault": true,
+  "Category": "AI Native",
+  "Description": "Native Agent Runtime qualification sample; no Python plugin",
+  "Modules": [
+    {"Name":"NativeAgentSample","Type":"Runtime","LoadingPhase":"Default"},
+    {"Name":"NativeAgentSampleEditor","Type":"Editor","LoadingPhase":"Default"}
+  ],
+  "Plugins": [{"Name":"NativeAgentRuntime","Enabled":true},{"Name":"PythonScriptPlugin","Enabled":false}]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "veloren-npc-taskpack-v1",
+  "version": "0.2.0",
+  "roles": [
+    {
+      "id": 1,
+      "name": "guard",
+      "character": "V06-Guard"
+    },
+    {
+      "id": 2,
+      "name": "merchant",
+      "character": "V06-Merchant"
+    },
+    {
+      "id": 3,
+      "name": "medic",
+      "character": "V06-Medic"
+    },
+    {
+      "id": 4,
+      "name": "visitor",
+      "character": "V06-Visitor"
+    }
+  ],
+  "world_generation": 6001,
+  "long_run_seconds": 1800,
+  "restore_processes": 3,
+  "restored_run_seconds": 4,
+  "event_period_seconds": 1.5,
+  "event_batch_roles": 4,
+  "duplicate_every_batches": 10,
+  "out_of_order_every_batches": 20,
+  "patrol_period_seconds": 12,
+  "isolation_period_seconds": 15,
+  "models": 0,
+  "native_party": 4,
+  "self_preservation": "frame-local native roll/primary/own consumables, concurrent four-role lanes"
+}

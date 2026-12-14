@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "adapter_id": "orchard.command.v1",
+  "host": {"build": "OrchardRelay-1.0.0", "host_id": 2701, "instance_id": 1, "world_generation": 1, "protocol": "NAP1", "transport": "message", "features": ["observe", "results", "query", "cancel", "idempotent", "lifecycle"], "granted_permissions": ["player", "team", "qa"]},
+  "coordinates": {"frame": "orchard_lane", "meters_per_host_unit": 1},
+  "observe": {"command": "inspect", "thread": "host_main", "max_age_ns": 3000000000, "fields": [
+    {"source":"position","target":"position","kind":"int","permissions":["player"],"required":true},
+    {"source":"cargo","target":"cargo","kind":"int","permissions":["player"],"required":true},
+    {"source":"available","target":"available","kind":"int","permissions":["player"],"required":true},
+    {"source":"delivered","target":"delivered","kind":"int","permissions":["player"],"required":true},
+    {"source":"score","target":"score","kind":"int","permissions":["player"],"required":true},
+    {"source":"services","target":"services","kind":"int","permissions":["player"],"required":true},
+    {"source":"actor","target":"actor","kind":"int","permissions":["player"],"required":true},
+    {"source":"effects","target":"effects","kind":"int","permissions":["player"],"required":true}
+  ]},
+  "directions": ["qa", "gamer", "teammate", "npc"],
+  "mappings": [{"capability":"orchard.act", "command":"act", "query":"query", "cancel":"cancel", "permissions":["player"], "directions":["qa","gamer","teammate","npc"], "thread":"host_main", "idempotent":true, "parameters":[
+    {"name":"kind","argument":"kind","kind":"int","required":true,"min":0,"max":4},
+    {"name":"step","argument":"step","kind":"int","required":true,"min":-1,"max":1}
+  ]}],
+  "requirements": [{"capability":"orchard.act","directions":["qa","gamer","teammate","npc"]}]
+}

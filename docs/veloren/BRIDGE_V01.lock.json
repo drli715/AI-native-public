@@ -1,0 +1,30 @@
+{
+  "schema": "native-agent-veloren-rust-bridge-v1",
+  "revision": 1,
+  "recorded_on": "2026-11-10",
+  "adapter_version": "0.1.0",
+  "upstream_reference": "UPSTREAM.lock.json",
+  "build_reference": "BUILD_V00.lock.json",
+  "transport": "Windows LoadLibraryExW with absolute path and DLL-directory/System32 search only",
+  "target": "x86_64-pc-windows-msvc",
+  "rust_toolchain": "nightly-2026-06-13",
+  "core_version": "0.17.0",
+  "abi_major": 1,
+  "abi_minor": 15,
+  "symbol_lock": "native/abi/c-abi-v1.15.json",
+  "symbol_count": 133,
+  "thread_policy": "One owner thread; safe bridge is neither Send nor Sync; no ECS pointers or Rust references cross FFI",
+  "buffer_policy": "Caller-owned repr(C) numeric POD, copied synchronously; bounded strings include NUL; no retained borrows",
+  "shutdown_policy": "Explicit close refuses outstanding exchanges; Drop consumes tracked exchanges as unknown before destroying runtime; never unload a live runtime",
+  "acceptance": {
+    "layout": "MSVC C++ headers and Rust: size, alignment and every field offset of the bridge POD set must match; compare available frozen ABI sizes/offsets too",
+    "symbols": "Resolve all 133 locked exports on the same V00 DLL; report typed and actually called subsets separately",
+    "versions": "Reject incompatible ABI/core version and missing exports; DLL rejects invalid runtime/protocol versions and short structures",
+    "buffers": "Zero/short/exact/oversized string capacities with canaries; malformed POD sizes/counts rejected; caller mutation after call does not change admitted data",
+    "threads": "Compile-fail Send/Sync checks and real off-owner native mutation/dispatch rejection",
+    "cancel": "Before dispatch cancels locally; active cancel remains requested until fixture receipt; lost receipt remains unknown and non-idempotent execute cannot be blindly repeated",
+    "lifecycle": "Stale handles rejected; outstanding exchange blocks destroy/unload; 100 load/create/attach/bind/cancel/destroy/unload cycles, no failures; Drop with active exchange safely drains",
+    "gameplay": "V01 is ABI boundary qualification using an explicitly labelled in-process contract fixture; real Veloren observation/action effects belong to V02"
+  },
+  "evidence_policy": "Commands, hashes, machine paths and test outputs in ignored runs/veloren/V01/<cycle>/ only; failures retained; no external model calls"
+}

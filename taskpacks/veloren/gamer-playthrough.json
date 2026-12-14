@@ -1,0 +1,16 @@
+{
+  "task": "VELOREN_PLAYTHROUGH",
+  "role": "gamer",
+  "starting_world": "native-generated",
+  "fresh_start": "ordinary native character, standard equipment, one persistent world",
+  "progression_steps": ["acquire native supplies", "enter Cultist Dungeon", "defeat Mindflayer", "return alive"],
+  "final_boss": "Mindflayer",
+  "return_radius": 24,
+  "strategy_tags": ["route-recovery"],
+  "route_recovery": {
+    "stall_ticks": 12,
+    "retry_ticks": 180,
+    "max_sample_gap": 24,
+    "minimum_progress": 0.4
+  }
+}

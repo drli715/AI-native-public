@@ -1,0 +1,1 @@
+{"name":"NativeAgent.Sample.Editor","references":["NativeAgent.Sample","NativeAgent.Unity","NativeAgent.CSharp"],"includePlatforms":["Editor"],"allowUnsafeCode":true}

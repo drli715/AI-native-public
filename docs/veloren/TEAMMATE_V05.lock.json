@@ -1,0 +1,104 @@
+{
+  "schema": "native-agent-veloren-teammate-v05-v1",
+  "revision": 5,
+  "recorded_on": "2026-11-12",
+  "upstream_commit": "cd75076cf157d47c97bdf21c5bd7012cc4959dfc",
+  "build_reference": "BUILD_V00.lock.json",
+  "lifecycle_reference": "LIFECYCLE_V03.lock.json",
+  "adapter_version": "0.5.0",
+  "policy_version": "0.1.0",
+  "application_abi": 1,
+  "taskpack": "taskpacks/veloren/teammate-v05.json",
+  "core_change": false,
+  "scene": {
+    "world_seed": 424242,
+    "players": 1,
+    "teammates": 1,
+    "view_distance": 6,
+    "rendered": false,
+    "tick_target_hz": 30,
+    "models": 0,
+    "baseline": "Independent copy of the verified native seed424242 map; two fresh native saved characters created by Client::create_character, native group invite/accept each process. No writes to player position, health, inventory or SQLite."
+  },
+  "observation": {
+    "permission": "NA_PLAYER|NA_TEAM",
+    "source": "own client and explicitly verified native party member; target only inside24 voxels and client line of sight",
+    "max_age_ns": 500000000,
+    "max_fields": 8,
+    "no_judge_input": true
+  },
+  "events": [
+    "follow",
+    "assist",
+    "support",
+    "move",
+    "stop",
+    "disconnect",
+    "takeover",
+    "return"
+  ],
+  "safety": {
+    "one_owner": true,
+    "duplicate_id_parameter_match": true,
+    "stale_event_reject": true,
+    "unknown_blocks_dispatch": true,
+    "handoff_requires_native_neutral": true,
+    "returned_control_requires_fresh_order": true,
+    "neutral_on_disconnect": true
+  },
+  "limits": {
+    "actions_per_case": 4096,
+    "events_per_case": 256,
+    "trace_records_per_case": 30000,
+    "event_queue": 32,
+    "truth_channel": 32,
+    "active_actions": 1,
+    "case_wall_seconds": 180,
+    "startup_seconds": 600,
+    "model_requests": 0,
+    "model_cost": 0
+  },
+  "acceptance": {
+    "cases": 12,
+    "all_cases_required": true,
+    "events_min": 100,
+    "response_ticks_p99_max": 2,
+    "duplicate_effect_max": 0,
+    "cross_world_execute_max": 0,
+    "fixed_policy_pairs": true,
+    "report": [
+      "actual_tick_hz",
+      "event_response_ticks",
+      "event_wall_latency",
+      "action_completion_seconds",
+      "interventions",
+      "team_benefit",
+      "models",
+      "raw_trace"
+    ]
+  },
+  "qualification": "No V05 qualification until independent real-game audit passes all gates. Local policy/ABI checks are only a subtask. Windows x64 structured no-render fixed scenarios; no visual/rendered-performance qualification.",
+  "evidence_policy": "Local runs only, preserve old locks/failures; manual GitHub upload rule",
+  "runner": {
+    "character_names": [
+      "V05-Leader",
+      "V05-Companion"
+    ],
+    "starter_weapon": "common.items.weapons.sword.starter",
+    "shared_instruction_phase": "five alternating2.5voxel move orders, each interrupted and natively neutralized, then a separately published stop; identical in every candidate/direct case",
+    "response": "publish at owner frame, C++ authorized acceptance then server owner-queue receipt stamped with actual simulation tick. Offline audit matches all three, no completion latency substituted for acceptance",
+    "native_action": "bounded0.35second move or1.25second tracked native primary; neutral for3 consecutive authoritative samples;3second action deadline unknown blocks all dispatch",
+    "follow": "leader travels positive variant axis for four bounded actions; leader displacement>=3XY, final party gap<=3XY; both survive",
+    "combat": "ordinary native hostile rat with unmodified AI at fixed offset and supported ground within3Z; teammate-attributed native damage and death for assist; damage and leader survival for support",
+    "replace": "cancel actual ongoing10voxel move, native stop, opposite3voxel replacement within1.5XY/3Z",
+    "disconnect": "actual native leader logout, missing entity and neutral mate, actual reconnect/group; new UID invalidates old binding and orders, stop before fresh follow",
+    "takeover": "native neutral before unbind; exclusive local manual controller for15ticks; at least12 neutral-input ticks then3 consecutive actual neutral server samples within3seconds before reclaim; Agent stop before fresh follow",
+    "models": 0,
+    "target_registration": "core entity registration invalidates pre-barrier captures; only a newly sampled authorized client view can be submitted; never redate old samples",
+    "disconnect_detection": "native PlayerInfo.is_online, not presence of the retained player-list entry",
+    "native_neutral": "three consecutive native samples: on_ground is Some, no attack, XY speed<=0.1 and absolute Z speed<=0.1. Jump apex is not a handoff receipt.",
+    "reconnect_admission": "Handle only explicit native recently-logged-out/persistence rejection: wait30ticks then request character again, maximum30 known rejections within original case budget. Unknown or other error stops the run.",
+    "native_stop": "Release primary and jump, Client::cancel_climb uses native Stand, then await native neutral receipt; no direct ECS writes.",
+    "disconnect_judgment": "First confirm native neutral via3 samples; while leader transport is offline require neutral native move/primary/jump inputs and no Agent dispatch. Native collision displacement is not a new controller execution. Transport reconnect and gameplay-ready/new-UID markers are separate."
+  }
+}

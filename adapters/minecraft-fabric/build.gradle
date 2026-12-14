@@ -1,0 +1,31 @@
+plugins {
+    id 'fabric-loom' version '1.6.12'
+}
+
+group = 'org.ainative.minecraft'
+version = '0.2.0'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.15.11'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+tasks.register('checkObservationQueue', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.ainative.minecraft.ObservationQueueTest'
+    args layout.buildDirectory.dir('queue-tests').get().asFile
+}
+check.dependsOn checkObservationQueue

@@ -1,0 +1,7 @@
+{
+  "name": "NativeAgent.Unity",
+  "rootNamespace": "NativeAgent.Unity",
+  "references": ["NativeAgent.CSharp"],
+  "allowUnsafeCode": true,
+  "autoReferenced": true
+}
